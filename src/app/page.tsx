@@ -56,7 +56,7 @@ async function BlackEdition() {
         <p className="text-sm font-bold uppercase tracking-widest text-accent-200">Black Edition · Stoc limitat</p>
         <h2 id="black-edition-heading" className="mt-2 text-3xl font-bold sm:text-4xl">Ultimele bucăți</h2>
         <p className="mt-2 text-sm text-slate-200">
-          Disponibilitatea se confirmă manual, în limita stocului. {holiday && 'Comenzile se confirmă și se procesează începând cu 11 ianuarie 2027.'}
+          Ofertă valabilă în limita stocului disponibil. {holiday && 'Comenzile se procesează începând cu 11 ianuarie 2027.'}
         </p>
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
           {items.map((item) => (
@@ -68,7 +68,7 @@ async function BlackEdition() {
               )}
               <div className="flex flex-1 flex-col items-start p-5">
                 <h3 className="text-lg font-bold">{item.name}</h3>
-                <span className="mt-1 text-sm text-dark-300">{item.stock_qty} buc. în evidență · confirmare manuală</span>
+                <span className="mt-1 text-sm text-dark-300">Stoc limitat</span>
                 <span className="mt-4 text-3xl font-bold text-primary">{Number(item.price).toLocaleString('ro-RO')} lei</span>
                 <span className="text-xs text-dark-300">TVA inclus · echipament</span>
                 <span className="mt-4 inline-flex rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white">Vezi produsul</span>
