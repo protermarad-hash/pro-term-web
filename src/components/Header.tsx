@@ -25,6 +25,24 @@ const contactPhoneHref = 'tel:+40749025610';
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [holidayOpen, setHolidayOpen] = useState(false);
+
+  useEffect(() => {
+    // Romanian local time is UTC+02 throughout this winter holiday.
+    const start = Date.parse('2026-12-24T00:00:00+02:00');
+    const end = Date.parse('2027-01-11T00:00:00+02:00');
+    const refresh = () => {
+      const now = Date.now();
+      setHolidayOpen(now >= start && now < end);
+    };
+    refresh();
+    const timer = window.setInterval(refresh, 60_000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
   const menuId = useId();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
@@ -82,6 +100,15 @@ export default function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 ${menuOpen ? 'z-[100]' : 'z-50'}`}>
       <div className="border-b border-white/10 bg-primary-800 text-white">
+        {holidayOpen ? (
+          <div className="mx-auto flex h-8 max-w-7xl flex-col items-center justify-center px-2 text-center text-[10px] font-semibold leading-[13px] sm:flex-row sm:gap-4 sm:px-6 sm:text-[11px]">
+            <span>Concediu 24.12.2026–10.01.2027 · Revenim 11.01.2027</span>
+            <a href={contactPhoneHref} className="text-white underline" title="Doar urgențe reale care nu suportă amânare">
+              Doar urgențe reale: {contactPhone}
+            </a>
+            <span className="hidden lg:inline">Sărbători fericite!</span>
+          </div>
+        ) : (
         <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-4 text-[11px] font-semibold sm:px-6 lg:px-8">
           <span className="truncate text-white/75">
             Livrare gratuită la comenzi peste{' '}
@@ -95,6 +122,7 @@ export default function Header() {
             Consultanță: {contactPhone}
           </a>
         </div>
+        )}
       </div>
 
       <div
