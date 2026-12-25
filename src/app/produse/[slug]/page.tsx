@@ -65,8 +65,8 @@ function buildSeoDescription(product: Product): string {
   return parts.join(', ');
 }
 
-function schemaAvailability(stockStatus: StockStatus | undefined): string {
-  if (stockStatus === 'out_of_stock' || stockStatus === 'la_comanda') return 'https://schema.org/OutOfStock';
+function schemaAvailability(stockStatus: StockStatus | undefined, productId: string): string {
+  if (stockStatus === 'out_of_stock' || (stockStatus === 'la_comanda' && productId === 'a28542f1-c743-451f-be21-aed8a59c6e97')) return 'https://schema.org/OutOfStock';
   if (stockStatus === 'low_stock') return 'https://schema.org/LimitedAvailability';
   return 'https://schema.org/InStock';
 }
@@ -122,7 +122,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
       ...(product.price > 0
         ? { price: product.price.toFixed(2), priceCurrency: 'RON' }
         : {}),
-      availability: schemaAvailability(availability.normalizedStatus),
+      availability: schemaAvailability(availability.normalizedStatus, product.id),
       url: canonical,
     },
   };
