@@ -241,7 +241,7 @@ export default function ProductPageClient({ product, guarantee, related }: Props
                 {availability.detail && (
                   <p className="mt-1 text-sm text-dark-300">{availability.detail}</p>
                 )}
-                {blackEdition && <p className="mt-2 text-sm text-dark-300">Disponibilitatea se confirmă manual, în limita stocului. {holiday && 'Comenzile se confirmă și se procesează începând cu 11 ianuarie 2027.'}</p>}
+                {blackEdition && <p className="mt-2 text-sm text-dark-300">Ofertă valabilă în limita stocului disponibil. {holiday && 'Comenzile se procesează începând cu 11 ianuarie 2027.'}</p>}
               </div>
 
               <div className="mb-6 grid gap-3 sm:grid-cols-3">
