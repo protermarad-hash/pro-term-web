@@ -9,12 +9,14 @@ import { fetchProductGuaranteeInfo } from '@/lib/consumer-guarantee-server';
 import ProductPageClient from './ProductPageClient';
 
 export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0;
 
 const PRODUCT_COLUMNS =
   'id, slug, name, brand, category, btu, capacity_label, price, price_label, original_price, rating, reviews, is_new, is_bestseller, energy_class, description, features, specs, smartbill_code, manage_stock, stock_status, stock_qty, image_url, gallery_images, active, created_at, updated_at';
 
 const getProductData = cache(async (slug: string) => {
-  const supabase = getSupabaseServiceClient();
+  const supabase = getSupabaseServiceClient({ noStore: true });
   if (!supabase) return null;
 
   const { data } = await supabase
@@ -63,8 +65,8 @@ function buildSeoDescription(product: Product): string {
   return parts.join(', ');
 }
 
-function schemaAvailability(stockStatus: StockStatus | undefined): string {
-  if (stockStatus === 'out_of_stock') return 'https://schema.org/OutOfStock';
+function schemaAvailability(stockStatus: StockStatus | undefined, productId: string): string {
+  if (stockStatus === 'out_of_stock' || (stockStatus === 'la_comanda' && productId === 'a28542f1-c743-451f-be21-aed8a59c6e97')) return 'https://schema.org/OutOfStock';
   if (stockStatus === 'low_stock') return 'https://schema.org/LimitedAvailability';
   return 'https://schema.org/InStock';
 }
@@ -120,7 +122,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
       ...(product.price > 0
         ? { price: product.price.toFixed(2), priceCurrency: 'RON' }
         : {}),
-      availability: schemaAvailability(availability.normalizedStatus),
+      availability: schemaAvailability(availability.normalizedStatus, product.id),
       url: canonical,
     },
   };
