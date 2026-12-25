@@ -117,7 +117,7 @@ export interface ProductAvailability {
   isService: boolean;
 }
 
-export function getProductAvailability(product: Pick<Product, 'brand' | 'name' | 'category' | 'stockStatus' | 'stockQty'>): ProductAvailability {
+export function getProductAvailability(product: Pick<Product, 'brand' | 'name' | 'category' | 'stockStatus' | 'stockQty'> & { id?: string }): ProductAvailability {
   if (isServiceProduct(product)) {
     return {
       title: 'Serviciu disponibil cu programare',
@@ -127,6 +127,14 @@ export function getProductAvailability(product: Pick<Product, 'brand' | 'name' |
   }
 
   const normalizedStatus = normalizeStockStatus(product.stockStatus);
+
+  const blackEdition = ['2042afd2-f745-4fd2-82f1-d7c61aab05d3', 'c5aaf80d-9c51-4044-befd-9f04867abd00'].includes(product.id ?? '');
+  if (blackEdition && (normalizedStatus === 'in_stock' || normalizedStatus === 'low_stock')) {
+    return { title: 'Stoc limitat', normalizedStatus, isService: false };
+  }
+  if (product.id === 'a28542f1-c743-451f-be21-aed8a59c6e97' && normalizedStatus === 'la_comanda') {
+    return { title: 'Disponibilitate: La comandă', detail: 'Termenul de livrare se comunică după confirmarea disponibilității.', normalizedStatus, isService: false };
+  }
 
   switch (normalizedStatus) {
     case 'in_stock':
