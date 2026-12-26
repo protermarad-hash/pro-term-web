@@ -73,7 +73,7 @@ function proProduct(v: ProValues): Stage1Product {
     energyClass: 'A+++',
     description:
       `Pompă de căldură aer-apă monobloc Vaillant aroTHERM pro ${v.model}, cu agent frigorific R290 și alimentare ${supplyText}. ` +
-      'Prețul include doar unitatea exterioară; sistemul complet se ofertează după analiza instalației.',
+      'Configurația de bază este unitatea exterioară; sistemul complet se ofertează după analiza instalației.',
     specs: [
       { label: 'Cod SKU', value: v.sku },
       { label: 'Alimentare electrică', value: `${supplyText}, 50 Hz` },
@@ -118,8 +118,8 @@ function plusProduct(v: PlusValues): Stage1Product {
   const supplyText = v.supply === '230V' ? '230 V' : '400 V';
   return {
     sku: v.sku,
-    slug: `vaillant-arotherm-plus-${v.model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-vwz-ai`,
-    name: `Pompă de căldură Vaillant aroTHERM plus ${v.model} + automatizare VWZ AI /7`,
+    slug: `vaillant-arotherm-plus-${v.model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
+    name: `Pompă de căldură Vaillant aroTHERM plus ${v.model}`,
     model: v.model,
     productLine: 'arotherm-plus',
     imageUrl: '/media/vaillant/arotherm-plus.png',
@@ -127,7 +127,7 @@ function plusProduct(v: PlusValues): Stage1Product {
     energyClass: 'A+++',
     description:
       `Pompă de căldură aer-apă monobloc Vaillant aroTHERM plus ${v.model}, cu agent frigorific R290 și alimentare ${supplyText}, ` +
-      'publicată ca unitate exterioară + automatizare VWZ AI /7. Sistemul complet se ofertează după analiza instalației.',
+      'configurația de bază este unitatea exterioară. Automatizarea compatibilă și sistemul complet se stabilesc la ofertare.',
     specs: [
       { label: 'Cod SKU', value: v.sku },
       { label: 'Alimentare electrică', value: `${supplyText}, 50 Hz` },
@@ -142,8 +142,8 @@ function plusProduct(v: PlusValues): Stage1Product {
       { label: 'Dimensiuni Î × L × A', value: v.dims },
       { label: 'Greutate fără ambalaj', value: v.weight },
     ],
-    includedComponents: [`Unitate exterioară aroTHERM plus ${v.model}`, 'Automatizare VWZ AI /7'],
-    excludedComponents: COMMON_EXCLUDED,
+    includedComponents: [`Unitate exterioară aroTHERM plus ${v.model}`],
+    excludedComponents: ['Automatizare / regulator de sistem', ...COMMON_EXCLUDED],
     documents: [
       PLUS_FICHE,
       ...(v.label ? [{ label: `Etichetă energetică ErP ${v.model} (PDF, Vaillant)`, url: `${DOC}/${v.label}` }] : []),

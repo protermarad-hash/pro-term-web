@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -113,6 +113,17 @@ export default function ProductPageClient({
   isDraft = false,
 }: Props) {
   const { addToCart } = useCart();
+  const blackEdition = ['2042afd2-f745-4fd2-82f1-d7c61aab05d3', 'c5aaf80d-9c51-4044-befd-9f04867abd00'].includes(product.id);
+  const [holiday, setHoliday] = useState(false);
+  useEffect(() => {
+    const refresh = () => {
+      const now = Date.now();
+      setHoliday(now >= Date.parse('2026-12-24T00:00:00+02:00') && now < Date.parse('2027-01-11T00:00:00+02:00'));
+    };
+    refresh();
+    const timer = window.setInterval(refresh, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
   const { isFavorite, toggleFavorite } = useFavorites();
   const [selectedImage, setSelectedImage] = useState<string | null>(
     product.imageUrl ?? product.galleryImages?.[0] ?? null
@@ -301,6 +312,7 @@ export default function ProductPageClient({
                 ) : availability.detail && (
                   <p className="mt-1 text-sm text-dark-300">{availability.detail}</p>
                 )}
+                {blackEdition && <p className="mt-2 text-sm text-dark-300">Ofertă valabilă în limita stocului disponibil. {holiday && 'Comenzile se procesează începând cu 11 ianuarie 2027.'}</p>}
               </div>
 
               {quoteOnly ? (

@@ -250,7 +250,11 @@ describe('stage 1 Vaillant catalogue', () => {
   it('lists included and excluded components for every product', () => {
     for (const product of STAGE1_PRODUCTS) {
       assert.ok(product.includedComponents.length > 0 && product.excludedComponents.length > 0, product.sku);
-      if (product.productLine === 'arotherm-plus') assert.ok(product.includedComponents.includes('Automatizare VWZ AI /7'));
+      if (product.productLine === 'arotherm-plus') {
+        assert.equal(product.includedComponents.length, 1);
+        assert.ok(product.excludedComponents.includes('Automatizare / regulator de sistem'));
+        assert.doesNotMatch(product.name, /VWZ AI/);
+      }
     }
   });
 
@@ -310,5 +314,24 @@ describe('forbidden wording', () => {
       const content = readFileSync(file, 'utf8');
       for (const pattern of FORBIDDEN) assert.doesNotMatch(content, pattern, `${path.relative(ROOT, file)} matches ${pattern}`);
     }
+  });
+});
+
+describe('live Vaillant catalogue freshness', () => {
+  it('uses dynamic, uncached rendering for all Vaillant catalogue and quote routes', () => {
+    for (const route of ['page.tsx', 'pompe-de-caldura/page.tsx', 'pompe-de-caldura/[serie]/page.tsx', 'cerere-oferta/page.tsx']) {
+      const source = readFileSync(path.join(ROOT, 'src/app/vaillant', route), 'utf8');
+      assert.match(source, /export const dynamic = 'force-dynamic'/, route);
+      assert.match(source, /export const fetchCache = 'force-no-store'/, route);
+      assert.match(source, /export const revalidate = 0/, route);
+      assert.doesNotMatch(source, /generateStaticParams/, route);
+    }
+    const source = readFileSync(path.join(ROOT, 'src/app/vaillant/catalog.ts'), 'utf8');
+    assert.match(source, /getSupabaseServiceClient\(\{ noStore: true \}\)/);
+  });
+
+  it('does not advertise a structured purchase offer for quote-only products', () => {
+    const source = readFileSync(path.join(ROOT, 'src/app/produse/[slug]/page.tsx'), 'utf8');
+    assert.match(source, /!commercial\.quoteOnly \? \{ offers:/);
   });
 });

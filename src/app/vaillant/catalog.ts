@@ -23,7 +23,7 @@ export interface VaillantCatalog {
  */
 export const getVaillantCatalog = cache(async (): Promise<VaillantCatalog> => {
   const preview = isDraftPreviewEnabled();
-  const catalog = await fetchBrandCatalog(getSupabaseServiceClient(), {
+  const catalog = await fetchBrandCatalog(getSupabaseServiceClient({ noStore: true }), {
     brand: VAILLANT_BRAND,
     category: HEAT_PUMP_CATEGORY,
     includeDrafts: preview,

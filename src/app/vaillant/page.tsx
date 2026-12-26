@@ -17,7 +17,9 @@ import {
 import { VAILLANT_SERIES } from '@/lib/vaillant-catalog';
 import { SITE_URL, breadcrumbJsonLd, getVaillantCatalog, requireVaillantCatalog, showDraftBanner, vaillantRobots } from './catalog';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0;
 
 const TITLE = 'Pompe de căldură Vaillant aroTHERM | PRO TERM';
 const DESCRIPTION =

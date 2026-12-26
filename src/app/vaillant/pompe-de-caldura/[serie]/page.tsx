@@ -8,23 +8,20 @@ import Footer from '@/components/Footer';
 import { CommercialProductCard } from '@/components/vaillant/CommercialDetails';
 import { DraftBanner, PowerSelectionNotice, RepairNotice, VaillantFaq } from '@/components/vaillant/VaillantSections';
 import { BrandLockup, ConversionSection, DocumentsSection, ProcessSection } from '@/components/vaillant/experience/ExperienceSections';
-import { VAILLANT_SERIES, getVaillantSeries } from '@/lib/vaillant-catalog';
+import { getVaillantSeries } from '@/lib/vaillant-catalog';
 import { POWER_SELECTION_NOTICE } from '@/lib/product-commercial';
 import { SERIES_COPY, STRATEGIC_MESSAGE, VAILLANT_MEDIA } from '@/lib/vaillant-experience';
 import { SITE_URL, breadcrumbJsonLd, getVaillantCatalog, requireVaillantCatalog, showDraftBanner, vaillantRobots } from '../../catalog';
 
-export const revalidate = 60;
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return VAILLANT_SERIES.map((series) => ({ serie: series.slug }));
-}
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0;
 
 const DESCRIPTIONS: Record<string, string> = {
   'arotherm-pro':
-    'Vaillant aroTHERM pro: pompă de căldură aer-apă monobloc cu R290, variante 230 V și 400 V. Cod SKU, componente incluse și preț final cu TVA.',
+    'Vaillant aroTHERM pro: pompă de căldură aer-apă monobloc cu R290, variante 230 V și 400 V. Cod SKU, configurații și solicitare ofertă.',
   'arotherm-plus':
-    'Vaillant aroTHERM plus: pompă de căldură aer-apă monobloc cu R290, livrată cu automatizare VWZ AI. Cod SKU, componente incluse și preț cu TVA.',
+    'Vaillant aroTHERM plus: pompă de căldură aer-apă monobloc cu R290, variante 230 V și 400 V. Cod SKU, configurații și solicitare ofertă.',
   'arotherm-split-plus':
     'Vaillant aroTHERM Split plus: pompă de căldură aer-apă split cu agent R32, alimentare 230 V. Modele și ofertă disponibile la cerere, la PRO TERM.',
 };

@@ -150,22 +150,22 @@ export const SERIES_COPY: Record<string, SeriesCopy> = {
       'Agent frigorific R290 (GWP 0,02)',
     ],
     configuration: [
-      'Prețul publicat include unitatea exterioară.',
+      'Configurația de bază este unitatea exterioară.',
       'Automatizarea, unitatea interioară sau modulul hidraulic, boilerul și accesoriile se aleg la ofertare.',
       'Răcirea se oferă numai în configurațiile compatibile.',
     ],
   },
   'arotherm-plus': {
-    tagline: 'Monobloc, publicată împreună cu automatizarea VWZ AI /7.',
+    tagline: 'Monobloc, pentru configurații individualizate de încălzire.',
     benefit: 'Agent frigorific R290 (GWP 0,02)',
-    description: 'Pompă de căldură aer-apă monobloc, prezentată împreună cu automatizarea VWZ AI /7.',
+    description: 'Pompă de căldură aer-apă monobloc, cu variante 230 V și 400 V.',
     highlights: [
-      'Pachet publicat: unitate exterioară + automatizare VWZ AI /7',
+      'Configurație de bază: unitate exterioară',
       'Modelele 55 și 75: 230 V; modelele 105 și 125: 400 V',
       'Agent frigorific R290 (GWP 0,02)',
     ],
     configuration: [
-      'Prețul publicat include unitatea exterioară și automatizarea VWZ AI /7.',
+      'Automatizarea compatibilă se confirmă în oferta individuală.',
       'Unitatea interioară sau modulul cu boiler, boilerul și accesoriile se aleg la ofertare.',
       'Răcirea se oferă numai în configurațiile compatibile.',
     ],

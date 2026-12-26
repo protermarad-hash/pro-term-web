@@ -60,9 +60,9 @@ export function OfferOptionsSection({ productSlug }: { productSlug?: string }) {
 
 export const VAILLANT_FAQ = [
   {
-    question: 'Prețul publicat include un sistem complet de încălzire?',
+    question: 'Configurația prezentată include un sistem complet de încălzire?',
     answer:
-      'Nu. Prețul publicat include doar componentele menționate pe pagina fiecărui produs. Pentru sistem complet sau soluție la cheie, oferta se face după analiza instalației.',
+      'Nu. Configurația de bază include numai componentele indicate pe pagina fiecărui produs. Pentru sistem complet sau soluție la cheie, oferta se face după analiza instalației.',
   },
   {
     question: 'Ce putere de pompă de căldură îmi trebuie?',

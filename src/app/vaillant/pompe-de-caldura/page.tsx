@@ -11,7 +11,9 @@ import { VAILLANT_SERIES } from '@/lib/vaillant-catalog';
 import { SERIES_COPY, VAILLANT_MEDIA } from '@/lib/vaillant-experience';
 import { SITE_URL, breadcrumbJsonLd, getVaillantCatalog, requireVaillantCatalog, showDraftBanner, vaillantRobots } from '../catalog';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0;
 
 const PATH = '/vaillant/pompe-de-caldura';
 const TITLE = 'Pompe de căldură Vaillant – prețuri cu TVA | PRO TERM';

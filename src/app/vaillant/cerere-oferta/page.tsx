@@ -7,6 +7,8 @@ import { BrandLockup, ConversionSection } from '@/components/vaillant/experience
 import { SITE_URL, breadcrumbJsonLd, getVaillantCatalog, requireVaillantCatalog, showDraftBanner, vaillantRobots } from '../catalog';
 
 export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0;
 
 const PATH = '/vaillant/cerere-oferta';
 const TITLE = 'Cerere ofertă pompă de căldură Vaillant | PRO TERM';
