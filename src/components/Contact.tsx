@@ -1,5 +1,6 @@
 'use client';
 
+import ServiceCenterLink from '@/components/service-center/ServiceCenterLink';
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Send, Clock, UserRound, Loader2, AlertTriangle } from 'lucide-react';
 
@@ -117,6 +118,7 @@ export default function Contact() {
             Spune-ne ce produs te interesează, suprafața spațiului și dacă ai nevoie de montaj.
             Te contactăm rapid cu recomandarea potrivită.
           </p>
+          <ServiceCenterLink compact label="Pentru reparații, garanții și mentenanță: Centru Service" />
         </div>
 
         <div className="grid lg:grid-cols-5 gap-10 max-w-5xl mx-auto">

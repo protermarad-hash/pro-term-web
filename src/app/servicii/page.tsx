@@ -13,6 +13,7 @@ import {
   Phone,
   MessageCircle,
 } from 'lucide-react';
+import ServiceCenterLink from '@/components/service-center/ServiceCenterLink';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -143,6 +144,7 @@ export default function ServiciiPage() {
         </section>
 
         <div className="container mx-auto px-4 pt-12">
+          <ServiceCenterLink label="Centru Service" />
           {/* Active services */}
           <h2 className="mb-6 font-heading text-2xl font-bold text-dark">Servicii disponibile</h2>
           <div className="mb-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

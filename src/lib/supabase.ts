@@ -1,3 +1,4 @@
+import { SERVICE_CENTER_PREVIEW } from '@/lib/service-center-preview';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { normalizeStockStatus, type Product } from '@/lib/products';
 
@@ -35,12 +36,12 @@ export interface DbProduct {
 }
 
 export function isSupabaseConfigured() {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  return !SERVICE_CENTER_PREVIEW && Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 }
 
 export function getSupabaseAnonClient() {
   // Server-side rendering: never create a browser client
-  if (typeof window === 'undefined') return null;
+  if (SERVICE_CENTER_PREVIEW || typeof window === 'undefined') return null;
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

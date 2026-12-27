@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { SERVICE_CENTER_PREVIEW } from '@/lib/service-center-preview';
 import { createClient } from '@supabase/supabase-js';
 
 const baseUrl = 'https://pro-term.ro';
@@ -42,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
+  if (SERVICE_CENTER_PREVIEW) return staticEntries;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 

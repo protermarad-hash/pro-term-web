@@ -6,6 +6,7 @@ import { AuthProvider } from '@/lib/auth-context';
 import { CartProvider } from '@/lib/cart-context';
 import { FavoritesProvider } from '@/lib/favorites-context';
 import { EMPTY_GUARANTEE_INFO, parseProductGuaranteeInfo, type ProductGuaranteeInfo } from '@/lib/consumer-guarantee';
+import { SERVICE_CENTER_PREVIEW } from '@/lib/service-center-preview';
 import { eligibleRow, normalCommercialWarrantyRow, testProduct } from './support/fixtures';
 
 function renderProductPage(guarantee: ProductGuaranteeInfo): string {
@@ -35,6 +36,12 @@ describe('product page – guarantee and consumer rights', () => {
     const section = html.indexOf('data-testid="product-guarantee-section"');
     const specs = html.indexOf('Specificații tehnice');
     assert.ok(addToCart > 0 && section > addToCart && section < specs, 'section between CTA and specifications');
+  });
+
+  it('only shows the service-center entry for the protected draft', () => {
+    const html = renderProductPage(EMPTY_GUARANTEE_INFO);
+    if (SERVICE_CENTER_PREVIEW) assert.match(html, /href="\/centru-service\?tip=garantie#formular"/);
+    else assert.doesNotMatch(html, /href="\/centru-service/);
   });
 
   it('links to the guarantees page', () => {

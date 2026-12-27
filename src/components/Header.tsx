@@ -6,12 +6,14 @@ import Link from 'next/link';
 import { Menu, Phone, ShoppingCart, User, X } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { useAuth } from '@/lib/auth-context';
+import { SERVICE_CENTER_PATH, SERVICE_CENTER_PREVIEW } from '@/lib/service-center-preview';
 import { SHIPPING_FREE_THRESHOLD } from '@/lib/shipping';
 
 const navLinks = [
   { label: 'Produse', href: '/produse' },
   { label: 'Multisplit', href: '/multisplit' },
   { label: 'Servicii', href: '/servicii' },
+  ...(SERVICE_CENTER_PREVIEW ? [{ label: 'Centru Service', href: SERVICE_CENTER_PATH }] : []),
   { label: 'Proiecte HVAC', href: '/servicii/proiecte-hvac-romania' },
   { label: 'Calculator BTU', href: '/calculator-btu' },
   { label: 'Blog', href: '/blog' },
@@ -148,7 +150,7 @@ export default function Header() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-4 xl:flex" aria-label="Navigare principală">
+          <nav className={`hidden items-center xl:flex ${SERVICE_CENTER_PREVIEW ? "gap-3" : "gap-4"}`} aria-label="Navigare principală">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

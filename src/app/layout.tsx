@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
+import { SERVICE_CENTER_PREVIEW } from '@/lib/service-center-preview';
 import Providers from '@/components/Providers';
 import StructuredData from '@/components/StructuredData';
 import CookieConsent from '@/components/CookieConsent';
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: '/logo-proterm.jpg', width: 930, height: 640, alt: 'PRO TERM' }],
   },
-  robots: { index: true, follow: true },
+  robots: SERVICE_CENTER_PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
   verification: {
     google: 'BbVH2_3IHyF7RtfrFlp2N1k',
   },
@@ -75,7 +76,7 @@ export default function RootLayout({
       <body>
         <StructuredData />
         <Providers>{children}</Providers>
-        <CookieConsent />
+        {!SERVICE_CENTER_PREVIEW && <CookieConsent />}
       </body>
     </html>
   );

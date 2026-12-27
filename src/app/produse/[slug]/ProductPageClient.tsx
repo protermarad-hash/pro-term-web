@@ -31,6 +31,7 @@ import {
 import { VAT_RATE, vatAmount } from '@/lib/constants';
 import { getMontajForBtu } from '@/lib/montaj';
 import BannerSlider from '@/components/BannerSlider';
+import ServiceCenterLink from '@/components/service-center/ServiceCenterLink';
 import ProductGuaranteeSection from '@/components/legal/ProductGuaranteeSection';
 import ProductConsumerInfo from '@/components/legal/ProductConsumerInfo';
 import type { ProductGuaranteeInfo } from '@/lib/consumer-guarantee';
@@ -366,6 +367,7 @@ export default function ProductPageClient({ product, guarantee, related }: Props
               </div>
 
               <ProductGuaranteeSection productName={product.name} guarantee={guarantee} />
+              {["aer-conditionat", "pompe-caldura", "multisplit", "multisplit-pachet"].includes(product.category) && <ServiceCenterLink compact label="Ai nevoie de service sau garanție?" type="garantie" />}
             </div>
           </div>
 

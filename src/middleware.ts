@@ -1,8 +1,15 @@
+import { SERVICE_CENTER_PREVIEW } from '@/lib/service-center-preview';
 import { NextResponse, type NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
   const response = NextResponse.next();
   const pathname = request.nextUrl.pathname;
+
+  // Preview-only isolation. Existing commercial APIs, mail and cron must not
+  // use the live project credentials when browsing the service design.
+  if (SERVICE_CENTER_PREVIEW && (pathname === "/api" || pathname.startsWith("/api/"))) {
+    return NextResponse.json({ error: "API indisponibil în preview-ul Centru Service." }, { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
 
   const shouldDisableCache =
     pathname === '/admin' ||
@@ -22,5 +29,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/produse/:path*', '/api/products/:path*'],
+  matcher: ['/admin/:path*', '/api/:path*', '/produse/:path*'],
 };

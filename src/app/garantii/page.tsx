@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ServiceCenterLink from '@/components/service-center/ServiceCenterLink';
 import LegalNoticeFigure from '@/components/legal/LegalNoticeFigure';
 import {
   GUARANTEES_PAGE_TITLE,
@@ -213,6 +214,7 @@ export default function GuaranteesPage() {
               </Section>
 
               <Section id="sesizare" title="Cum ne semnalezi o neconformitate">
+                <ServiceCenterLink type="sesizare" compact label="Centru Service — sesizări și garanții" />
                 <ol className="list-decimal space-y-2 pl-5 marker:font-bold marker:text-primary">
                   <li>
                     Contactează-ne cât mai curând posibil:{' '}

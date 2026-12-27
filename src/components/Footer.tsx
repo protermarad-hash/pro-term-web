@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import FooterAccountLink from './FooterAccountLink';
+import { SERVICE_CENTER_PREVIEW } from '@/lib/service-center-preview';
 import NetopiaLogo from './NetopiaLogo';
 
 const footerLinks = {
@@ -10,7 +11,7 @@ const footerLinks = {
     { label: 'Aer condiționat', href: '/produse' },
     { label: 'Centrale termice', href: '/produse' },
     { label: 'Pompe de căldură', href: '/produse' },
-    { label: 'Service & mentenanță', href: '/#contact' },
+    { label: SERVICE_CENTER_PREVIEW ? 'Centru Service' : 'Service & mentenanță', href: SERVICE_CENTER_PREVIEW ? '/centru-service' : '/#contact' },
     { label: 'Proiecte HVAC România', href: '/servicii/proiecte-hvac-romania' },
     { label: 'Climatizare comercială și industrială', href: '/servicii/climatizare-comerciala-industriala-romania' },
   ],

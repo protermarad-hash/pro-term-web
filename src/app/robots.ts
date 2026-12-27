@@ -1,6 +1,8 @@
+import { SERVICE_CENTER_PREVIEW } from '@/lib/service-center-preview';
 import type { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
+  if (SERVICE_CENTER_PREVIEW) return { rules: { userAgent: "*", disallow: "/" } };
   return {
     rules: {
       userAgent: '*',

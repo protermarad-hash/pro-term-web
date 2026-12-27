@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ServiceCenterLink from '@/components/service-center/ServiceCenterLink';
 import { Snowflake, Wrench, Building2, HardHat, ArrowRight } from 'lucide-react';
 
 const directions = [
@@ -85,6 +86,7 @@ export default function Services() {
                   {item.cta}
                   <ArrowRight size={16} />
                 </Link>
+                {item.href === '/servicii' && <ServiceCenterLink compact label="Centru Service" />}
               </div>
             );
           })}

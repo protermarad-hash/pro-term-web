@@ -1,5 +1,12 @@
+// The private design is opt-in locally and enabled only for the exact
+// Vercel Preview branch, never from a production deployment.
+const serviceCenterPreview = process.env.VERCEL_ENV
+  ? process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'feature/centru-service-preview'
+  : process.env.NEXT_PUBLIC_CENTRU_SERVICE_PREVIEW === '1';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { NEXT_PUBLIC_CENTRU_SERVICE_PREVIEW: serviceCenterPreview ? "1" : "0" },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
