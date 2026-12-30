@@ -89,7 +89,7 @@ export default async function MultisplitPage() {
           {/* Hero */}
           <div className="mb-12 text-center">
             <span className="mb-3 inline-block rounded-full bg-emerald-100 px-4 py-1.5 text-sm font-bold text-emerald-700">
-              Dealer autorizat Gree
+              Sisteme Gree
             </span>
             <h1 className="mb-4 font-heading text-4xl font-bold text-dark md:text-5xl">
               Sisteme Multisplit Gree

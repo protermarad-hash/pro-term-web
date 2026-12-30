@@ -37,10 +37,15 @@ function makeBuilder(result: { data: unknown; error: unknown }) {
 const fakeSupabase = {
   from(table: string) {
     if (table === 'products') {
-      return makeBuilder({
-        data: scenario.productsError ? null : scenario.productsRows,
-        error: scenario.productsError,
-      });
+      return {
+        select: (columns: string) => {
+          if (columns.includes('stock_status')) {
+            const ids = scenario.productsRows.length ? scenario.productsRows : [{id: PLAIN_PRODUCT_ID}];
+            return makeBuilder({data: ids.map(r => ({...r, slug:'fixture', name:'Echipament', brand:'Fixture', category:'accesorii-montaj-ac', price:r.id===PLAIN_PRODUCT_ID && scenario.productsRows.length ? 500 : 1000, active:true, stock_status:'in_stock'})),error:null});
+          }
+          return makeBuilder({ data: scenario.productsError ? null : scenario.productsRows, error: scenario.productsError });
+        },
+      };
     }
     if (table === 'orders') {
       return makeBuilder({ data: { id: 'test-order-id', created_at: new Date().toISOString() }, error: null });

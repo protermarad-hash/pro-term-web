@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://pro-term.ro/politica-cookies' },
 };
 
-const updatedAt = '06.06.2026';
+const updatedAt = '30.12.2026';
 
 export default function CookiePolicyPage() {
   return (
@@ -37,7 +37,7 @@ export default function CookiePolicyPage() {
 
               <h2>2. Cookie-uri folosite în prezent</h2>
               <p>
-                Site-ul poate folosi cookie-uri tehnice necesare funcționării. Dacă vom activa servicii suplimentare, precum Google Analytics, Facebook Pixel, chat online sau alte instrumente de marketing/analiză, vom actualiza această pagină și, unde este necesar, vom solicita consimțământul.
+                Site-ul utilizează stocare locală pentru coș, preferințe, sesiune și alegerea privind cookie-urile. Google Analytics (cookie-uri _ga și _ga_*; durată configurată de maximum 24 de luni) este încărcat numai după acceptarea analizei. Refuzul nu afectează magazinul, formularele sau dreptul de a cere service. Nu este necesar un acord pentru cookie-urile strict necesare.
               </p>
 
               <h2>3. Gestionarea cookie-urilor</h2>
@@ -47,7 +47,7 @@ export default function CookiePolicyPage() {
 
               <h2>4. Consimțământ</h2>
               <p>
-                Pentru cookie-uri care nu sunt strict necesare, vom solicita consimțământul acolo unde legea impune. Consimțământul poate fi retras prin setările browserului sau prin mecanismul de consimțământ disponibil pe site, dacă acesta este activ.
+                Pentru cookie-uri care nu sunt strict necesare, vom solicita consimțământul acolo unde legea impune. Consimțământul poate fi retras oricând prin „Preferințe cookie”, disponibil permanent în subsolul site-ului. Retragerea oprește colectarea viitoare pentru analiză și elimină cookie-urile de analiză accesibile site-ului; nu afectează legalitatea prelucrării anterioare.
               </p>
 
               <h2>5. Date personale</h2>

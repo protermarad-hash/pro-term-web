@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://pro-term.ro/livrare-si-plata' },
 };
 
-const updatedAt = '04.09.2026';
+const updatedAt = '30.12.2026';
 
 export default function DeliveryPaymentPage() {
   return (
@@ -36,8 +36,10 @@ export default function DeliveryPaymentPage() {
                 <p className="mt-3 text-dark-300">Termenul poate varia în funcție de disponibilitatea furnizorului, localitatea de livrare, zilele nelucrătoare și situațiile independente de controlul PRO TERM. Dacă termenul comunicat nu este acceptat de client, comanda nu va fi confirmată.</p>
               </div>
               <h2>4. Metode de plată</h2>
-              <p>Plata se poate face prin transfer bancar, plată ramburs sau alte metode comunicate la confirmarea comenzii sau ofertei. Dacă vor fi activate plăți online, această pagină va fi actualizată cu informații despre procesatorul de plată.</p>
-              <h2>5. Comenzi cu montaj sau servicii</h2>
+              <p>Plata se poate face prin transfer bancar, plată ramburs sau alte metode comunicate la confirmarea comenzii sau ofertei. Plata cu cardul online nu este momentan disponibilă. Nu efectuați un transfer înainte de acceptarea expresă a comenzii și transmiterea instrucțiunilor de plată.</p>
+              <h2>5. Predarea echipamentului vechi (DEEE)</h2>
+              <p>La achiziționarea unui echipament electric sau electronic nou, puteți solicita preluarea gratuită a unui echipament vechi echivalent (sistem unu-la-unu), în aceleași condiții de livrare. Menționați solicitarea în comandă sau contactați-ne înaintea achiziției. Pentru echipamente fixe, demontarea în siguranță și preluarea sunt operațiuni distincte; eventualele servicii de demontare se discută separat, fără a elimina dreptul la preluare gratuită. Nu demontați singur un circuit frigorific.</p>
+              <h2>6. Comenzi cu montaj sau servicii</h2>
               <p>Pentru servicii, montaj sau lucrări tehnice, prețul final poate depinde de condițiile reale din locație, acces, traseu frigorific, materiale suplimentare, intervenții electrice, deplasare și alte lucrări neincluse în pachetul standard. Orice cost suplimentar va fi comunicat înainte de executare.</p>
               <p>Pentru dreptul de retragere și retur, consultați <Link href="/politica-retur">Politica de retur</Link>. Pentru termenii generali, consultați <Link href="/termeni-si-conditii">Termeni și condiții</Link>.</p>
             </div>

@@ -60,6 +60,6 @@ describe('CheckoutClient gates the order on the GARAN check', () => {
   });
 
   it('disables the order button unless the check is ready', () => {
-    assert.match(source, /disabled=\{submitting \|\| guaranteeCheck\.status !== 'ready'\}/);
+    assert.match(source, /disabled=\{submitting \|\| guaranteeCheck\.status !== 'ready' \|\| \(needsReview && !installationPreference\)\}/);
   });
 });

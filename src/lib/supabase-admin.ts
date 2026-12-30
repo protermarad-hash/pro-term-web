@@ -1,8 +1,10 @@
 import 'server-only';
+import { COMPLIANCE_PREVIEW } from './compliance-preview';
 
 import { createClient } from '@supabase/supabase-js';
 
 export function getSupabaseServiceClient(options?: { noStore?: boolean }) {
+  if (COMPLIANCE_PREVIEW) return null;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 

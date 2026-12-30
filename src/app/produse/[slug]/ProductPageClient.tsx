@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   ShoppingCart,
-  Star,
   CheckCircle2,
   Zap,
   ExternalLink,
@@ -31,6 +30,7 @@ import {
 import { VAT_RATE, vatAmount } from '@/lib/constants';
 import { getMontajForBtu } from '@/lib/montaj';
 import BannerSlider from '@/components/BannerSlider';
+import ProductComplianceInfo from '@/components/legal/ProductComplianceInfo';
 import ProductGuaranteeSection from '@/components/legal/ProductGuaranteeSection';
 import ProductConsumerInfo from '@/components/legal/ProductConsumerInfo';
 import type { ProductGuaranteeInfo } from '@/lib/consumer-guarantee';
@@ -81,11 +81,6 @@ function getOfficialUrl(product: Product): string | null {
   return null;
 }
 
-function getDiscountPercent(product: Product) {
-  if (!product.originalPrice || product.originalPrice <= product.price || product.price <= 0) return null;
-  return Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
-}
-
 interface Props {
   product: Product;
   guarantee: ProductGuaranteeInfo;
@@ -126,7 +121,6 @@ export default function ProductPageClient({ product, guarantee, related }: Props
   const customerDescription = cleanCustomerText(product.description);
   const publicSpecs = product.specs.filter((spec) => isPublicSpec(spec.label, spec.value));
   const officialUrl = getOfficialUrl(product);
-  const discountPercent = getDiscountPercent(product);
   const galleryImages = Array.from(new Set([product.imageUrl, ...(product.galleryImages ?? [])].filter(Boolean))) as string[];
   const serviceProduct = availability.isService;
   const whatsappMessage = `Bună ziua, sunt interesat de ${product.name}. Vă rog să îmi trimiteți detalii/ofertă.`;
@@ -172,11 +166,7 @@ export default function ProductPageClient({ product, guarantee, related }: Props
                 )}
 
                 <div className="absolute left-4 top-4 flex flex-col gap-2">
-                  {discountPercent && (
-                    <span className="rounded-full bg-red-600 px-4 py-1.5 text-xs font-extrabold uppercase text-white shadow-sm">
-                      -{discountPercent}% reducere
-                    </span>
-                  )}
+
                   {product.isNew && <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase text-white">Nou</span>}
                   {product.isBestseller && <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase text-white">Bestseller</span>}
                 </div>
@@ -209,30 +199,10 @@ export default function ProductPageClient({ product, guarantee, related }: Props
             <div>
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-bold text-primary">{product.brand}</span>
-                {['Midea', 'Gree', 'Yamato'].includes(product.brand) && (
-                  <span title={`PRO TERM SRL este dealer autorizat ${product.brand} pentru România`} className="flex cursor-help items-center gap-1 rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-xs font-bold text-green-700">
-                    <ShieldCheck size={11} />
-                    Dealer Autorizat
-                  </span>
-                )}
                 <span className="text-sm text-dark-300">{CATEGORY_LABEL[product.category]}</span>
               </div>
 
               <h1 className="mb-3 font-heading text-3xl font-bold text-dark">{product.name}</h1>
-
-              <div className="mb-4 flex items-center gap-2">
-                <div className="flex">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star
-                      key={star}
-                      size={16}
-                      className={star <= Math.round(product.rating) ? 'fill-accent text-accent' : 'fill-gray-300 text-gray-300'}
-                    />
-                  ))}
-                </div>
-                <span className="text-sm font-semibold text-dark">{product.rating}</span>
-                <span className="text-sm text-dark-300">({product.reviews} recenzii)</span>
-              </div>
 
               <p className="mb-6 leading-relaxed text-dark-300">{customerDescription || 'Pentru detalii, disponibilitate și recomandarea potrivită spațiului tău, contactează echipa PRO TERM.'}</p>
 
@@ -288,7 +258,7 @@ export default function ProductPageClient({ product, guarantee, related }: Props
                         Montaj standard — {getMontajForBtu(product.btu).price.toLocaleString('ro-RO')} RON (cu TVA)
                       </p>
                       <p className="mt-0.5 text-xs text-dark-300">
-                        Echipă F-Gas autorizată, garanție 12 luni.{' '}
+                        Montaj cu programare, în condițiile ofertei confirmate.{' '}
                         <Link href="/servicii/montaj" className="font-semibold text-primary hover:underline">
                           Vezi ce include →
                         </Link>
@@ -302,24 +272,17 @@ export default function ProductPageClient({ product, guarantee, related }: Props
               )}
 
               <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-card">
-                {discountPercent && product.originalPrice && (
-                  <div className="mb-3 inline-flex rounded-full bg-red-50 px-4 py-2 text-sm font-extrabold text-red-700">
-                    Ofertă specială: -{discountPercent}% · Economisești {(product.originalPrice - product.price).toLocaleString('ro-RO')} RON
-                  </div>
-                )}
+
                 <div className="mb-1 flex items-baseline gap-3">
                   <span className="font-heading text-4xl font-bold text-dark">
                     {hasPrice ? `${product.price.toLocaleString('ro-RO')} RON` : product.priceLabel ?? 'Cere ofertă'}
                   </span>
-                  {product.originalPrice && (
-                    <span className="text-lg text-dark-300 line-through">
-                      {product.originalPrice.toLocaleString('ro-RO')} RON
-                    </span>
-                  )}
+
                 </div>
                 {hasPrice && (
                   <div className="mb-4 space-y-0.5 text-xs text-dark-300">
                     <p>Preț cu TVA {Math.round(VAT_RATE * 100)}% inclus</p>
+                    <p>Transport: 50 RON, gratuit de la 2.500 RON conform coșului.</p>
                     <p>din care TVA: <span className="font-semibold">{vatAmount(product.price).toLocaleString('ro-RO')} RON</span></p>
                   </div>
                 )}
@@ -365,6 +328,7 @@ export default function ProductPageClient({ product, guarantee, related }: Props
                 </p>
               </div>
 
+              <ProductComplianceInfo product={product} />
               <ProductGuaranteeSection productName={product.name} guarantee={guarantee} />
             </div>
           </div>

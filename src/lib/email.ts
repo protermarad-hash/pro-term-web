@@ -6,7 +6,6 @@ import {
   YOUR_EUROPE_LEGAL_GUARANTEE_URL,
 } from './consumer-guarantee';
 
-const IBAN = 'RO15BTRLRONCRT0CK3829101';
 const ADMIN_EMAIL = 'proterm.arad@gmail.com';
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'comenzi@pro-term.ro';
 
@@ -47,7 +46,7 @@ function itemsTable(items: OrderEmailData['items']) {
     .map(
       (i) => `
       <tr>
-        <td style="padding:8px 12px;border-bottom:1px solid #f5f5f5;font-size:14px;">${i.name}</td>
+        <td style="padding:8px 12px;border-bottom:1px solid #f5f5f5;font-size:14px;">${escapeHtml(i.name)}</td>
         <td style="padding:8px 12px;border-bottom:1px solid #f5f5f5;text-align:center;font-size:14px;">${i.quantity}</td>
         <td style="padding:8px 12px;border-bottom:1px solid #f5f5f5;text-align:right;font-size:14px;">${fmt(i.price)}</td>
         <td style="padding:8px 12px;border-bottom:1px solid #f5f5f5;text-align:right;font-weight:600;font-size:14px;">${fmt(i.line_total)}</td>
@@ -57,22 +56,10 @@ function itemsTable(items: OrderEmailData['items']) {
 }
 
 function paymentInfo(d: OrderEmailData) {
-  if (d.paymentMethod === 'transfer') {
-    return `
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:16px;margin:16px 0;">
-        <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">Transfer bancar</p>
-        <p style="margin:4px 0;font-size:14px;">IBAN: <strong>${IBAN}</strong></p>
-        <p style="margin:4px 0;font-size:14px;">Beneficiar: PRO TERM SRL</p>
-        <p style="margin:4px 0;font-size:14px;">Referință: <strong>Comanda #${d.orderRef}</strong></p>
-        <p style="margin:4px 0;font-size:14px;">Suma: <strong>${fmt(d.total)}</strong></p>
-        <p style="margin:12px 0 0;font-size:12px;color:#6b7280;">Comanda se confirmă după recepționarea plății.</p>
-      </div>`;
-  }
-  return `
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:16px;margin:16px 0;">
-      <p style="font-weight:700;color:#15803d;margin:0 0 4px;">Plată la livrare (ramburs)</p>
-      <p style="margin:0;font-size:14px;color:#374151;">Vei achita <strong>${fmt(d.total)}</strong> curierului la livrare.</p>
-    </div>`;
+  return `<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:16px;margin:16px 0;">
+    <p>Metodă aleasă: ${d.paymentMethod === 'transfer' ? 'transfer bancar' : 'ramburs'}.</p>
+    <p>Nu efectua nicio plată acum. Îți confirmăm separat disponibilitatea, condițiile de livrare și instalare și, dacă este cazul, instrucțiunile de plată.</p>
+  </div>`;
 }
 
 const SITE_URL = 'https://pro-term.ro';
@@ -105,8 +92,8 @@ function buildClientHtml(d: OrderEmailData) {
     <p style="color:#93c5fd;margin:4px 0 0;font-size:14px;">Sisteme de climatizare și termoficare</p>
   </td></tr>
   <tr><td style="padding:32px 40px;">
-    <h2 style="color:#1f2937;font-size:20px;margin:0 0 8px;">Comanda #${d.orderRef} confirmată!</h2>
-    <p style="color:#6b7280;margin:0 0 24px;">Mulțumim, <strong>${d.firstName}</strong>! Comanda ta a fost înregistrată cu succes.</p>
+    <h2 style="color:#1f2937;font-size:20px;margin:0 0 8px;">Cererea de comandă #${d.orderRef} primită!</h2>
+    <p style="color:#6b7280;margin:0 0 24px;">Mulțumim, <strong>${escapeHtml(d.firstName)}</strong>! Cererea ta a fost înregistrată. Acest mesaj confirmă primirea, nu acceptarea contractuală.</p>
 
     <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #f0f0f0;border-radius:8px;overflow:hidden;margin-bottom:24px;">
       <thead>
@@ -123,19 +110,19 @@ function buildClientHtml(d: OrderEmailData) {
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
       <tr><td style="padding:4px 0;font-size:14px;color:#6b7280;">Subtotal produse</td><td style="padding:4px 0;font-size:14px;text-align:right;">${fmt(d.subtotal)}</td></tr>
       <tr><td style="padding:4px 0;font-size:14px;color:#6b7280;">Transport</td><td style="padding:4px 0;font-size:14px;text-align:right;">${d.shippingCost === 0 ? '<span style="color:#16a34a;font-weight:600;">GRATUIT</span>' : fmt(d.shippingCost)}</td></tr>
-      <tr><td style="padding:8px 0 4px;font-size:16px;font-weight:700;border-top:2px solid #f0f0f0;">Total de plată</td><td style="padding:8px 0 4px;font-size:16px;font-weight:700;text-align:right;border-top:2px solid #f0f0f0;">${fmt(d.total)}</td></tr>
+      <tr><td style="padding:8px 0 4px;font-size:16px;font-weight:700;border-top:2px solid #f0f0f0;">Total estimat</td><td style="padding:8px 0 4px;font-size:16px;font-weight:700;text-align:right;border-top:2px solid #f0f0f0;">${fmt(d.total)}</td></tr>
     </table>
 
     ${paymentInfo(d)}
 
     <div style="background:#f9fafb;border-radius:8px;padding:16px;margin:24px 0;">
       <p style="font-weight:700;color:#374151;margin:0 0 8px;font-size:14px;">Adresa de livrare</p>
-      <p style="margin:0;font-size:14px;color:#6b7280;line-height:1.6;">${d.firstName} ${d.lastName}<br>${d.address}<br>${d.city}, ${d.county}${d.postalCode ? ', ' + d.postalCode : ''}</p>
+      <p style="margin:0;font-size:14px;color:#6b7280;line-height:1.6;">${escapeHtml(d.firstName)} ${escapeHtml(d.lastName)}<br>${escapeHtml(d.address)}<br>${escapeHtml(d.city)}, ${escapeHtml(d.county)}${d.postalCode ? ', ' + escapeHtml(d.postalCode) : ''}</p>
     </div>
 
     ${legalGuaranteeNoticeHtml()}
 
-    <p style="color:#374151;font-size:14px;margin:24px 0 8px;">Te vom contacta la <strong>${d.phone}</strong> pentru confirmarea livrării.</p>
+    <p style="color:#374151;font-size:14px;margin:24px 0 8px;">Te vom contacta la <strong>${escapeHtml(d.phone)}</strong> pentru confirmarea livrării.</p>
     <p style="color:#6b7280;font-size:13px;margin:0;">Ai întrebări? Sună la <strong>0749 025 610</strong> sau scrie la <a href="mailto:office@pro-term.ro" style="color:#0066cc;">office@pro-term.ro</a>.</p>
   </td></tr>
   <tr><td style="background:#f9fafb;padding:20px 40px;text-align:center;">
@@ -163,11 +150,11 @@ function buildAdminHtml(d: OrderEmailData) {
   <tr><td style="padding:28px 40px;">
     <h3 style="color:#374151;font-size:15px;margin:0 0 12px;">Date client</h3>
     <table width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin-bottom:24px;">
-      <tr><td style="padding:4px 0;color:#6b7280;width:140px;">Nume</td><td style="padding:4px 0;font-weight:600;">${d.firstName} ${d.lastName}</td></tr>
-      <tr><td style="padding:4px 0;color:#6b7280;">Email</td><td style="padding:4px 0;">${d.email}</td></tr>
-      <tr><td style="padding:4px 0;color:#6b7280;">Telefon</td><td style="padding:4px 0;font-weight:600;">${d.phone}</td></tr>
-      <tr><td style="padding:4px 0;color:#6b7280;">Adresă</td><td style="padding:4px 0;">${d.address}, ${d.city}, ${d.county}${d.postalCode ? ' ' + d.postalCode : ''}</td></tr>
-      ${d.notes ? `<tr><td style="padding:4px 0;color:#6b7280;">Mențiuni</td><td style="padding:4px 0;">${d.notes}</td></tr>` : ''}
+      <tr><td style="padding:4px 0;color:#6b7280;width:140px;">Nume</td><td style="padding:4px 0;font-weight:600;">${escapeHtml(d.firstName)} ${escapeHtml(d.lastName)}</td></tr>
+      <tr><td style="padding:4px 0;color:#6b7280;">Email</td><td style="padding:4px 0;">${escapeHtml(d.email)}</td></tr>
+      <tr><td style="padding:4px 0;color:#6b7280;">Telefon</td><td style="padding:4px 0;font-weight:600;">${escapeHtml(d.phone)}</td></tr>
+      <tr><td style="padding:4px 0;color:#6b7280;">Adresă</td><td style="padding:4px 0;">${escapeHtml(d.address)}, ${escapeHtml(d.city)}, ${escapeHtml(d.county)}${d.postalCode ? ' ' + escapeHtml(d.postalCode) : ''}</td></tr>
+      ${d.notes ? `<tr><td style="padding:4px 0;color:#6b7280;">Mențiuni</td><td style="padding:4px 0;">${escapeHtml(d.notes)}</td></tr>` : ''}
     </table>
 
     <h3 style="color:#374151;font-size:15px;margin:0 0 12px;">Produse comandate</h3>
@@ -180,7 +167,7 @@ function buildAdminHtml(d: OrderEmailData) {
         </tr>
       </thead>
       <tbody>
-        ${d.items.map((i) => `<tr><td style="padding:8px 12px;border-top:1px solid #f5f5f5;font-size:14px;">${i.name}</td><td style="padding:8px 12px;border-top:1px solid #f5f5f5;text-align:center;font-size:14px;">${i.quantity}</td><td style="padding:8px 12px;border-top:1px solid #f5f5f5;text-align:right;font-weight:600;font-size:14px;">${fmt(i.line_total)}</td></tr>`).join('')}
+        ${d.items.map((i) => `<tr><td style="padding:8px 12px;border-top:1px solid #f5f5f5;font-size:14px;">${escapeHtml(i.name)}</td><td style="padding:8px 12px;border-top:1px solid #f5f5f5;text-align:center;font-size:14px;">${i.quantity}</td><td style="padding:8px 12px;border-top:1px solid #f5f5f5;text-align:right;font-weight:600;font-size:14px;">${fmt(i.line_total)}</td></tr>`).join('')}
       </tbody>
     </table>
 
@@ -209,7 +196,7 @@ export async function sendOrderConfirmationToClient(d: OrderEmailData) {
   await resend.emails.send({
     from: FROM_EMAIL,
     to: d.email,
-    subject: `Comanda #${d.orderRef} confirmată — PRO TERM`,
+    subject: `Cerere de comandă #${d.orderRef} primită — PRO TERM`,
     html: buildClientHtml(d),
   });
 }
@@ -223,7 +210,7 @@ export async function sendOrderNotificationToAdmin(d: OrderEmailData) {
   await resend.emails.send({
     from: FROM_EMAIL,
     to: ADMIN_EMAIL,
-    subject: `Comandă nouă #${d.orderRef} — ${d.firstName} ${d.lastName}`,
+    subject: `Comandă nouă #${d.orderRef} — ${escapeHtml(d.firstName)} ${escapeHtml(d.lastName)}`,
     html: buildAdminHtml(d),
   });
 }

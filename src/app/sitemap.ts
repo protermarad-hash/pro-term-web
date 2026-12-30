@@ -1,3 +1,4 @@
+import { COMPLIANCE_PREVIEW } from '@/lib/compliance-preview';
 import type { MetadataRoute } from 'next';
 import { createClient } from '@supabase/supabase-js';
 
@@ -33,6 +34,7 @@ const staticRoutes: { path: string; priority: number; changeFrequency: MetadataR
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (COMPLIANCE_PREVIEW) return [];
   const now = new Date();
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map(({ path, priority, changeFrequency }) => ({
@@ -64,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .order('updated_at', { ascending: false }),
   ]);
 
-  const productEntries: MetadataRoute.Sitemap = (products ?? []).map((p) => ({
+  const productEntries: MetadataRoute.Sitemap = (products ?? []).filter(p => p.slug !== 'montaj-standard-aer-conditionat-9000-12000-btu-pro-term-9000-1780827706832').map((p) => ({
     url: `${baseUrl}/produse/${p.slug}`,
     lastModified: p.updated_at ? new Date(p.updated_at) : now,
     changeFrequency: 'weekly',

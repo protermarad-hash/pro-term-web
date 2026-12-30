@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import FooterAccountLink from './FooterAccountLink';
-import NetopiaLogo from './NetopiaLogo';
+import CookiePreferencesButton from './CookiePreferencesButton';
 
 const footerLinks = {
   Servicii: [
@@ -93,15 +93,16 @@ export default function Footer() {
                   </li>
                 ))}
                 {category === 'Companie' && <FooterAccountLink />}
+                {category === 'Legal' && <li><CookiePreferencesButton /></li>}
               </ul>
             </div>
           ))}
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl bg-white p-4">
-          <NetopiaLogo />
+
           <p className="text-xs text-dark-400 sm:text-sm">
-            Plăți online procesate securizat prin NETOPIA Payments
+            Metode disponibile: ramburs sau transfer bancar după confirmarea comenzii. Plata online cu cardul nu este momentan disponibilă.
           </p>
         </div>
 
@@ -112,7 +113,7 @@ export default function Footer() {
               PROTECȚIA CONSUMATORILOR - A.N.P.C.
             </a>
             <a href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-              Soluționare alternativă litigii - SAL
+              <Image src="/legal/anpc-sal-pictograma.png" alt="Soluționarea alternativă a litigiilor – SAL" width={250} height={50} unoptimized className="h-[50px] w-[250px] max-w-full object-contain object-left" />
             </a>
           </div>
           <p className="mt-3 text-xs text-white/40">

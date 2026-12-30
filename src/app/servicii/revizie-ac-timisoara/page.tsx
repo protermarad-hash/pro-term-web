@@ -6,7 +6,7 @@ import ServiceCityPage from '@/components/ServiceCityPage';
 export const metadata: Metadata = {
   title: 'Revizie Aer Condiționat Timișoara | Mentenanță Preventivă | PRO TERM',
   description:
-    'Revizie aer condiționat în Timișoara: verificare funcționare, curățare filtru, control condens și mentenanță preventivă. Echipă autorizată F-Gas. Sună: 0749 025 610.',
+    'Revizie aer condiționat în Timișoara: verificare funcționare, curățare filtru, control condens și mentenanță preventivă. Programare în funcție de disponibilitate. Sună: 0749 025 610.',
   alternates: { canonical: 'https://pro-term.ro/servicii/revizie-ac-timisoara' },
   openGraph: {
     title: 'Revizie Aer Condiționat Timișoara | PRO TERM',
@@ -22,7 +22,7 @@ const serviceSchema = {
   '@type': 'Service',
   name: 'Revizie Aer Condiționat Timișoara',
   serviceType: 'Revizie aer condiționat',
-  description: 'Revizie aer condiționat în Timișoara: verificare funcționare, curățare filtru, control condens și mentenanță preventivă. Echipă autorizată F-Gas.',
+  description: 'Revizie aer condiționat în Timișoara: verificare funcționare, curățare filtru, control condens și mentenanță preventivă. Programare în funcție de disponibilitate.',
   provider,
   areaServed: { '@type': 'City', name: 'Timișoara' },
   url: 'https://pro-term.ro/servicii/revizie-ac-timisoara',

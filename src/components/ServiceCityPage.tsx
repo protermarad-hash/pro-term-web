@@ -445,7 +445,7 @@ export default function ServiceCityPage({ city, service }: ServiceCityPageProps)
               </a>
             </div>
             <div className="mt-5 flex flex-wrap gap-2 text-sm">
-              {['PRO TERM din 1999', 'F-Gas Autorizat', locationLabel].map((item) => (
+              {['PRO TERM din 1999', 'Suport tehnic', locationLabel].map((item) => (
                 <span
                   key={item}
                   className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white/90"

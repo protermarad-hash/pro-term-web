@@ -2,15 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingCart, Star, Heart } from 'lucide-react';
+import { ShoppingCart, Heart } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { useFavorites } from '@/lib/favorites-context';
 import { type Product, BRAND_GRADIENT, CATEGORY_LABEL, getProductAvailability } from '@/lib/products';
-
-function getDiscountPercent(product: Product) {
-  if (!product.originalPrice || product.originalPrice <= product.price || product.price <= 0) return null;
-  return Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
-}
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
@@ -18,7 +13,6 @@ export default function ProductCard({ product }: { product: Product }) {
   const hasPrice = product.price > 0;
   const capacity = product.capacityLabel ?? (product.btu ? `${product.btu.toLocaleString('ro-RO')} BTU` : CATEGORY_LABEL[product.category]);
   const availability = getProductAvailability(product);
-  const discountPercent = getDiscountPercent(product);
   const hasImage = Boolean(product.imageUrl);
   const favActive = isFavorite(product.slug);
 
@@ -52,11 +46,7 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
 
           <div className="absolute left-3 top-3 z-30 flex flex-col gap-1.5">
-            {discountPercent && (
-              <span className="rounded-full bg-red-600 px-3 py-1 text-[11px] font-extrabold uppercase text-white shadow-sm">
-                -{discountPercent}% reducere
-              </span>
-            )}
+
             {product.isNew && (
               <span className="rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold uppercase text-white shadow-sm">
                 Nou
@@ -82,9 +72,7 @@ export default function ProductCard({ product }: { product: Product }) {
             />
           </button>
 
-          <span className="absolute right-3 top-3 z-30 rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-white shadow-sm">
-            {product.energyClass}
-          </span>
+          {product.energyClass && <span className="absolute right-3 top-3 z-30 rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-white shadow-sm">{product.energyClass}</span>}
 
           <span className="absolute bottom-3 left-3 z-30 rounded-full bg-white/95 px-3 py-1.5 text-xs font-extrabold text-primary shadow-sm ring-1 ring-slate-100 backdrop-blur">
             {capacity}
@@ -114,38 +102,13 @@ export default function ProductCard({ product }: { product: Product }) {
           {availability.detail && <p className="text-dark-300/90">{availability.detail}</p>}
         </div>
 
-        <div className="mb-4 flex items-center gap-1">
-          <div className="flex">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star
-                key={star}
-                size={12}
-                className={
-                  star <= Math.round(product.rating)
-                    ? 'fill-accent text-accent'
-                    : 'fill-slate-200 text-slate-200'
-                }
-              />
-            ))}
-          </div>
-          <span className="text-xs text-dark-300">({product.reviews})</span>
-        </div>
-
         <div className="mt-auto border-t border-slate-100 pt-4">
-          {discountPercent && (
-            <div className="mb-2 inline-flex rounded-full bg-red-50 px-3 py-1 text-xs font-extrabold text-red-700">
-              Economisești {(product.originalPrice! - product.price).toLocaleString('ro-RO')} RON
-            </div>
-          )}
+
           <div className="mb-1 flex items-baseline gap-2">
             <span className="font-heading text-2xl font-bold text-dark">
               {hasPrice ? `${product.price.toLocaleString('ro-RO')} RON` : product.priceLabel ?? 'Cere ofertă'}
             </span>
-            {product.originalPrice && (
-              <span className="text-sm text-dark-300 line-through">
-                {product.originalPrice.toLocaleString('ro-RO')} RON
-              </span>
-            )}
+
           </div>
           {hasPrice && (
             <p className="mb-3 text-xs text-dark-300">TVA inclus</p>

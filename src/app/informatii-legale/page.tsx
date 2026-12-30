@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://pro-term.ro/informatii-legale' },
 };
 
-const updatedAt = '07.06.2026';
+const updatedAt = '30.12.2026';
 
 export default function LegalInfoPage() {
   return (
@@ -33,6 +33,7 @@ export default function LegalInfoPage() {
                 <li><strong>Formă juridică:</strong> Societate cu răspundere limitată</li>
                 <li><strong>Sediu social:</strong> Jud. Arad, Municipiul Arad, Aleea Neptun nr. 4, bl. Y3, etaj 7, ap. 31</li>
                 <li><strong>Cod unic de înregistrare:</strong> 11355602</li>
+                <li><strong>Capital social:</strong> 400 RON</li>
                 <li><strong>Nr. ordine Registrul Comerțului:</strong> J199900003027</li>
                 <li><strong>EUID:</strong> ROONRC.J199900003027</li>
                 <li><strong>Data înregistrării:</strong> 14.01.1999</li>

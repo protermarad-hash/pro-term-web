@@ -6,7 +6,7 @@ export default function SchemaOrg() {
     name: 'PRO TERM SRL',
     alternateName: 'PROTERM',
     description:
-      'Firmă HVAC din Arad fondată în 1999. Dealer autorizat Gree, Midea și Yamato. Montaj și service aer condiționat în județele Arad și Timiș. Livrare echipamente în toată România. Proiecte VRV comerciale și industriale la nivel național.',
+      'Firmă HVAC din Arad fondată în 1999. Echipamente Gree, Midea și Yamato. Montaj și service aer condiționat în județele Arad și Timiș. Livrare echipamente în toată România. Proiecte VRV comerciale și industriale la nivel național.',
     url: 'https://pro-term.ro',
     telephone: '+40749025610',
     email: 'proterm.arad@gmail.com',
@@ -60,18 +60,6 @@ export default function SchemaOrg() {
       { '@type': 'Brand', name: 'Gree' },
       { '@type': 'Brand', name: 'Midea' },
       { '@type': 'Brand', name: 'Yamato' },
-    ],
-    hasCredential: [
-      {
-        '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'ISO 9001',
-        name: 'Sistem de management al calității certificat internațional',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'F-Gas/AGFR',
-        name: 'Certificare manipulare agenți frigorifici fluorurați',
-      },
     ],
     openingHoursSpecification: [
       {

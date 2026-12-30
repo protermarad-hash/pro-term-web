@@ -22,7 +22,11 @@ export type Category =
   | 'termostate-automatizari'
   | 'service-montaj'
   | 'multisplit'
-  | 'multisplit-pachet';
+  | 'multisplit-pachet'
+  | 'comercial-caseta'
+  | 'comercial-duct'
+  | 'comercial-podea'
+  | 'accesorii';
 
 export type StockStatus = 'in_stock' | 'la_comanda' | 'out_of_stock' | 'low_stock';
 
@@ -84,6 +88,10 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   'service-montaj': 'Service & montaj',
   multisplit: 'Sistem multisplit',
   'multisplit-pachet': 'Pachet multisplit',
+  'comercial-caseta':'Casetă comercială',
+  'comercial-duct':'Unitate duct',
+  'comercial-podea':'Unitate de podea',
+  'accesorii':'Accesorii',
 };
 
 export function normalizeStockStatus(status?: string | null): StockStatus {

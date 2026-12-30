@@ -18,6 +18,7 @@ import Footer from '@/components/Footer';
 import { useCart } from '@/lib/cart-context';
 import { useAuth } from '@/lib/auth-context';
 import { BRAND_GRADIENT } from '@/lib/products';
+import { needsInstallationReview, isEquipmentProduct } from '@/lib/catalog-compliance';
 import { calculateShipping, getShippingMessage, SHIPPING_FREE_THRESHOLD } from '@/lib/shipping';
 import { getSupabaseAnonClient } from '@/lib/supabase';
 import { getCurrentAccessToken } from '@/lib/client-auth-fetch';
@@ -55,6 +56,10 @@ export default function CheckoutClient() {
     postalCode: '',
     notes: '',
   });
+  const [installationPreference, setInstallationPreference] = useState('');
+  const [deeeRequest, setDeeeRequest] = useState(false);
+  const needsReview = items.some(({product}) => needsInstallationReview(product.category));
+  const hasEquipment = items.some(({product}) => isEquipmentProduct(product.category));
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('ramburs');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -139,6 +144,8 @@ export default function CheckoutClient() {
           items: orderItems,
           subtotal: totalPrice,
           paymentMethod,
+          installationPreference,
+          deeeRequest,
         }),
       });
 
@@ -218,52 +225,52 @@ export default function CheckoutClient() {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-sm font-medium text-dark-300">Prenume *</label>
-                      <input type="text" name="firstName" required value={form.firstName} onChange={handle} placeholder="Ion" className={INPUT_CLASS} />
+                      <label htmlFor="field-firstName" className="mb-1 block text-sm font-medium text-dark-300">Prenume *</label>
+                      <input type="text" id="field-firstName" name="firstName" required value={form.firstName} onChange={handle} placeholder="Ion" className={INPUT_CLASS} />
                     </div>
                     <div>
-                      <label className="mb-1 block text-sm font-medium text-dark-300">Nume *</label>
-                      <input type="text" name="lastName" required value={form.lastName} onChange={handle} placeholder="Popescu" className={INPUT_CLASS} />
+                      <label htmlFor="field-lastName" className="mb-1 block text-sm font-medium text-dark-300">Nume *</label>
+                      <input type="text" id="field-lastName" name="lastName" required value={form.lastName} onChange={handle} placeholder="Popescu" className={INPUT_CLASS} />
                     </div>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-sm font-medium text-dark-300">Email *</label>
-                      <input type="email" name="email" required value={form.email} onChange={handle} placeholder="email@exemplu.ro" className={INPUT_CLASS} />
+                      <label htmlFor="field-email" className="mb-1 block text-sm font-medium text-dark-300">Email *</label>
+                      <input type="email" id="field-email" name="email" required value={form.email} onChange={handle} placeholder="email@exemplu.ro" className={INPUT_CLASS} />
                     </div>
                     <div>
-                      <label className="mb-1 block text-sm font-medium text-dark-300">Telefon *</label>
-                      <input type="tel" name="phone" required value={form.phone} onChange={handle} placeholder="07XX XXX XXX" className={INPUT_CLASS} />
+                      <label htmlFor="field-phone" className="mb-1 block text-sm font-medium text-dark-300">Telefon *</label>
+                      <input type="tel" id="field-phone" name="phone" required value={form.phone} onChange={handle} placeholder="07XX XXX XXX" className={INPUT_CLASS} />
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-sm font-medium text-dark-300">Adresă *</label>
-                    <input type="text" name="address" required value={form.address} onChange={handle} placeholder="Str. Exemplu nr. 10, Bloc A, Ap. 5" className={INPUT_CLASS} />
+                    <label htmlFor="field-address" className="mb-1 block text-sm font-medium text-dark-300">Adresă *</label>
+                    <input type="text" id="field-address" name="address" required value={form.address} onChange={handle} placeholder="Str. Exemplu nr. 10, Bloc A, Ap. 5" className={INPUT_CLASS} />
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-3">
                     <div className="sm:col-span-1">
-                      <label className="mb-1 block text-sm font-medium text-dark-300">Oraș *</label>
-                      <input type="text" name="city" required value={form.city} onChange={handle} placeholder="Arad" className={INPUT_CLASS} />
+                      <label htmlFor="field-city" className="mb-1 block text-sm font-medium text-dark-300">Oraș *</label>
+                      <input type="text" id="field-city" name="city" required value={form.city} onChange={handle} placeholder="Arad" className={INPUT_CLASS} />
                     </div>
                     <div>
-                      <label className="mb-1 block text-sm font-medium text-dark-300">Județ *</label>
-                      <select name="county" required value={form.county} onChange={handle} className={INPUT_CLASS}>
+                      <label htmlFor="field-county" className="mb-1 block text-sm font-medium text-dark-300">Județ *</label>
+                      <select id="field-county" name="county" required value={form.county} onChange={handle} className={INPUT_CLASS}>
                         <option value="">Selectează...</option>
                         {JUDETE.map((j) => <option key={j} value={j}>{j}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="mb-1 block text-sm font-medium text-dark-300">Cod poștal</label>
-                      <input type="text" name="postalCode" value={form.postalCode} onChange={handle} placeholder="310001" className={INPUT_CLASS} />
+                      <label htmlFor="field-postalCode" className="mb-1 block text-sm font-medium text-dark-300">Cod poștal</label>
+                      <input type="text" id="field-postalCode" name="postalCode" value={form.postalCode} onChange={handle} placeholder="310001" className={INPUT_CLASS} />
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-sm font-medium text-dark-300">Mențiuni (opțional)</label>
-                    <textarea name="notes" rows={3} value={form.notes} onChange={handle} placeholder="Etaj, interfon, instrucțiuni speciale livrare..." className={`${INPUT_CLASS} resize-none`} />
+                    <label htmlFor="field-notes" className="mb-1 block text-sm font-medium text-dark-300">Mențiuni (opțional)</label>
+                    <textarea id="field-notes" name="notes" rows={3} value={form.notes} onChange={handle} placeholder="Etaj, interfon, instrucțiuni speciale livrare..." className={`${INPUT_CLASS} resize-none`} />
                   </div>
                 </div>
 
@@ -293,7 +300,7 @@ export default function CheckoutClient() {
                         <Banknote size={18} className="text-primary" />
                         <span className="font-semibold text-dark">Transfer bancar</span>
                       </div>
-                      <p className="mt-1 text-sm text-dark-300">IBAN-ul și referința vor fi afișate după plasarea comenzii.</p>
+                      <p className="mt-1 text-sm text-dark-300">Instrucțiunile de plată se transmit numai după acceptarea expresă a comenzii.</p>
                     </div>
                   </label>
 
@@ -311,9 +318,19 @@ export default function CheckoutClient() {
                   </div>
                 </div>
 
+                {needsReview && <fieldset className="rounded-xl border border-slate-200 p-4 text-sm">
+                  <legend className="font-bold text-dark px-1">Instalare echipament</legend>
+                  <p className="mb-3 text-dark-300">Înainte de vânzarea echipamentelor supuse cerințelor F-Gas, verificăm dovada instalării printr-o întreprindere certificată. Alegerea de mai jos nu înlocuiește dovada și nu confirmă montajul.</p>
+                  {[['proterm','Doresc ofertă de montaj PRO TERM'],['external','Aleg o întreprindere certificată proprie'],['discuss','Doresc consultanță înainte de confirmare']].map(([value,label]) =>
+                    <label className="flex items-start gap-2 py-2" key={value}><input type="radio" name="installationPreference" required value={value} checked={installationPreference === value} onChange={() => setInstallationPreference(value)} />{label}</label>)}
+                </fieldset>}
+                {hasEquipment && <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-4 text-sm">
+                  <input type="checkbox" checked={deeeRequest} onChange={e => setDeeeRequest(e.target.checked)} />
+                  <span>Doresc preluarea gratuită a echipamentului vechi echivalent (DEEE). <Link href="/livrare-si-plata" className="underline text-primary">Condițiile preluării</Link>.</span>
+                </label>}
                 {/* Legal notice */}
                 <div className="rounded-xl border border-primary/15 bg-primary/5 p-4 text-sm text-dark-300">
-                  <strong className="text-primary">Informații precontractuale:</strong> Prețurile sunt în RON cu TVA 21% inclus. Stocul și disponibilitatea livrării se confirmă de PRO TERM înainte de procesare. Drept de retragere 14 zile conform OUG 34/2014.
+                  <strong className="text-primary">Informații precontractuale:</strong> Prețurile sunt în RON cu TVA 21% inclus. Stocul, eventualele costuri de retur pentru bunuri voluminoase și condițiile de instalare se comunică înainte de acceptarea expresă. Mesajul automat confirmă numai primirea; nu efectua plata înainte de confirmarea expresă. Drept de retragere 14 zile conform OUG 34/2014.
                 </div>
 
                 <CheckoutGuaranteeInfo
@@ -328,14 +345,13 @@ export default function CheckoutClient() {
                   <span>
                     Am citit și accept{' '}
                     <Link href="/termeni-si-conditii" className="font-semibold text-primary hover:underline">Termenii și condițiile</Link>,{' '}
-                    <Link href="/politica-retur" className="font-semibold text-primary hover:underline">Politica de retur</Link> și{' '}
-                    <Link href="/politica-confidentialitate" className="font-semibold text-primary hover:underline">Politica de confidențialitate</Link>.
+                    <Link href="/politica-retur" className="font-semibold text-primary hover:underline">Politica de retur</Link> . Am luat la cunoștință <Link href="/politica-confidentialitate" className="font-semibold text-primary hover:underline">informarea privind prelucrarea datelor</Link>.
                   </span>
                 </label>
 
                 <button
                   type="submit"
-                  disabled={submitting || guaranteeCheck.status !== 'ready'}
+                  disabled={submitting || guaranteeCheck.status !== 'ready' || (needsReview && !installationPreference)}
                   aria-describedby={guaranteeCheck.status !== 'ready' ? 'checkout-guarantee-title' : undefined}
                   data-testid="checkout-submit"
                   className="btn-primary w-full justify-center py-4 text-base disabled:cursor-not-allowed disabled:opacity-60"

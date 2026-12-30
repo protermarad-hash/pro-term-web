@@ -1,3 +1,4 @@
+import { COMPLIANCE_PREVIEW } from '@/lib/compliance-preview';
 import type { Metadata } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import Providers from '@/components/Providers';
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: '/logo-proterm.jpg', width: 930, height: 640, alt: 'PRO TERM' }],
   },
-  robots: { index: true, follow: true },
+  robots: COMPLIANCE_PREVIEW ? {index:false,follow:false} : { index: true, follow: true },
   verification: {
     google: 'BbVH2_3IHyF7RtfrFlp2N1k',
   },
@@ -74,6 +75,7 @@ export default function RootLayout({
     <html lang="ro" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
         <StructuredData />
+        {COMPLIANCE_PREVIEW && <div role="status" className="relative z-[200] bg-amber-200 p-2 text-center text-sm font-bold text-black">PREVIEW PRIVAT – date demonstrative; comenzile și formularele nu se transmit.</div>}
         <Providers>{children}</Providers>
         <CookieConsent />
       </body>

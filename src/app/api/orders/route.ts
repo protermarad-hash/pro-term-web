@@ -6,6 +6,7 @@ import {
   ORDER_CONFIRMATION_COOKIE,
   ORDER_CONFIRMATION_MAX_AGE_SECONDS,
 } from '@/lib/order-confirmation';
+import { validateOrderItems } from '@/lib/order-compliance';
 import { calculateShipping } from '@/lib/shipping';
 import {
   sendOrderConfirmationToClient,
@@ -38,11 +39,11 @@ export async function POST(request: Request) {
     }
   }
 
-  const items = Array.isArray(body.items) ? body.items : [];
-  if (items.length === 0) {
+  const requestedItems = Array.isArray(body.items) ? body.items : [];
+  if (requestedItems.length === 0 || requestedItems.length > 50) {
     return NextResponse.json({ error: 'Coșul este gol.' }, { status: 400 });
   }
-  for (const item of items) {
+  for (const item of requestedItems) {
     const id = (item as Record<string, unknown> | null)?.id;
     if (!item || typeof item !== 'object' || typeof id !== 'string' || !id.trim()) {
       return NextResponse.json({ error: 'Date comandă invalide.' }, { status: 400 });
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
   // POST sent directly to this endpoint cannot bypass the checkout's
   // guarantee-label check. A failed/incomplete verification blocks the order.
   const productIds = Array.from(
-    new Set(items.map((item) => (item as { id: string }).id)),
+    new Set(requestedItems.map((item) => (item as { id: string }).id)),
   );
   try {
     await assertOrderGuaranteeVerified(supabase, productIds);
@@ -63,7 +64,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: GUARANTEE_CHECK_ERROR_MESSAGE }, { status: 503 });
   }
 
-  const subtotal = Number(body.subtotal) || 0;
+  const lookup = await supabase.from('products').select('id,slug,name,brand,category,price,active,stock_status').in('id', productIds).eq('active', true);
+  if (lookup.error || !Array.isArray(lookup.data)) return NextResponse.json({ error: 'Nu am putut verifica prețurile și disponibilitatea. Încearcă din nou.' }, { status: 503 });
+  let verified;
+  try { verified = validateOrderItems(requestedItems, lookup.data); }
+  catch (err) { return NextResponse.json({ error: err instanceof Error ? err.message : 'Coș invalid.' }, { status: 409 }); }
+  const { items, subtotal } = verified;
+  if (Math.round(Number(body.subtotal) * 100) !== Math.round(subtotal * 100)) return NextResponse.json({ error: 'Totalul coșului s-a modificat. Actualizează coșul.' }, { status: 409 });
+  const review = items.some(item => item.installation_review_required);
+  const preference = String(body.installationPreference ?? '');
+  if (review && !['proterm', 'external', 'discuss'].includes(preference)) return NextResponse.json({ error: 'Alege opțiunea de instalare înainte de a trimite cererea.' }, { status: 400 });
+  const installationNote = review ? '\nInstalare – opțiune declarată de client: ' + ({ proterm: 'Doresc ofertă PRO TERM; certificat de verificat', external: 'Instalator propriu; dovada certificării necesară', discuss: 'De stabilit înainte de acceptare' }[preference] ?? '') : '';
+  const deeeNote = body.deeeRequest === true ? '\nClientul solicită preluarea gratuită a DEEE echivalent.' : '';
+  const safeNotes = String(body.notes ?? '').trim().slice(0, 2000) + installationNote + deeeNote;
   const shippingCost = calculateShipping(subtotal);
   const total = subtotal + shippingCost;
   const paymentMethod = ['ramburs', 'transfer'].includes(String(body.paymentMethod))
@@ -81,7 +94,7 @@ export async function POST(request: Request) {
     city: String(body.city).trim(),
     county: String(body.county).trim(),
     postal_code: String(body.postalCode ?? '').trim(),
-    notes: String(body.notes ?? '').trim(),
+    notes: safeNotes,
     items,
     subtotal,
     shipping_cost: shippingCost,

@@ -92,7 +92,8 @@ interface AdminOrder {
   total: number;
   payment_method: string;
   status: string;
-  items: Array<{ name: string; quantity: number; line_total: number }>;
+  reviewed?: boolean;
+  items: Array<{ name: string; quantity: number; line_total: number; id?: string; category?: string; installation_review_required?: boolean; acceptance_review?: unknown }>;
 }
 
 const initialForm = {
@@ -236,15 +237,37 @@ function OrdersSection() {
   useEffect(() => { loadOrders(); }, []);
 
   async function changeStatus(orderId: string, newStatus: string) {
+    const selected = orders.find(o => o.id === orderId);
+    let reviewFields: Record<string, unknown> = {};
+    if (selected && ['confirmat','in-livrare','livrat'].includes(newStatus) && !selected.reviewed) {
+      if (!window.confirm('Confirmi că ai verificat disponibilitatea, documentația produselor (energie, siguranță, F-Gas după caz), costurile și condițiile de retur/livrare și ai transmis acceptarea contractuală clientului pe suport durabil?')) return;
+      reviewFields.acceptanceReviewed = true;
+      if (selected.items.some(i => i.installation_review_required || !i.category || ['aer-conditionat','pompe-caldura','multisplit','multisplit-pachet','comercial-caseta','comercial-duct','comercial-podea'].includes(i.category))) {
+        const knownSplit = selected.items.some(i => ['2042afd2-f745-4fd2-82f1-d7c61aab05d3','c5aaf80d-9c51-4044-befd-9f04867abd00'].includes(i.id ?? ''));
+        const company = window.prompt('Întreprinderea care va instala echipamentul (denumire legală). Introdu „NU SE APLICĂ” doar dacă ai documente că nu intră sub art. 11 alin. 7.');
+        if (company === null) return;
+        if (company.trim().toUpperCase() === 'NU SE APLICĂ' && !knownSplit) {
+          const reason = window.prompt('Justificare verificabilă (tip echipament și document/sursă).');
+          if (!reason) return;
+          reviewFields.installationNotApplicableReason = reason;
+        } else {
+          const certificate = window.prompt('Număr de certificat valabil al întreprinderii; verifică domeniul și valabilitatea.');
+          const evidence = window.prompt('Referință dovadă de instalare verificată și arhivată (fără date personale în acest câmp).');
+          if (!certificate || !evidence || !window.confirm('Confirmi că ai verificat certificatul și dovada instalării, păstrate în dosarul comenzii?')) return;
+          reviewFields.installationReview = { company, certificate, evidence, verified: true };
+        }
+      }
+    }
     setUpdatingId(orderId);
     try {
       const res = await adminFetch('/api/admin/orders', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: orderId, status: newStatus }),
+        body: JSON.stringify({ id: orderId, status: newStatus, ...reviewFields }),
       });
       if (res.ok) {
-        setOrders((prev) => prev.map((o) => o.id === orderId ? { ...o, status: newStatus } : o));
+        const data = await res.json();
+        setOrders((prev) => prev.map((o) => o.id === orderId ? { ...o, status: newStatus, reviewed: data.order?.reviewed ?? o.reviewed } : o));
       } else {
         const data = await res.json();
         throw new Error(data.error ?? 'Nu am putut actualiza statusul comenzii.');

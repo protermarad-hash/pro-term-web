@@ -12,7 +12,7 @@ const reasons = [
   },
   {
     icon: UsersRound,
-    title: 'Echipă de 6 specialiști',
+    title: 'Echipă locală de specialiști',
     description:
       'Lucrezi cu o echipă locală, restrânsă, unde comunicarea este directă și fiecare lucrare este urmărită cu atenție de la ofertă până la service.',
     color:   'text-primary',
@@ -21,7 +21,7 @@ const reasons = [
   },
   {
     icon: BadgeCheck,
-    title: 'Dealer oficial Gree, Midea și Yamato',
+    title: 'Echipamente Gree, Midea și Yamato',
     description:
       'Pentru aceste branduri oferim vânzare, suport, recomandare de produs și service zonal, cu informații tehnice corecte și actualizate.',
     color:   'text-brand',
@@ -30,9 +30,9 @@ const reasons = [
   },
   {
     icon: FileCheck2,
-    title: 'ISO 9001 și F-Gas / AGFR',
+    title: 'Conformitate și documentație',
     description:
-      'Certificarea ISO 9001 susține managementul calității, iar certificatul F-Gas / AGFR acoperă lucrările cu agenți frigorifici.',
+      'Verificăm condițiile de instalare, documentația și cerințele legale aplicabile fiecărei lucrări.',
     color:   'text-primary',
     bgGrad:  'from-primary/5 to-primary/10',
     border:  'border-primary/20',
@@ -75,7 +75,7 @@ export default function WhyUs() {
             De ce PRO TERM
           </span>
           <h2 className="section-title mt-2">
-            Experiență mare, echipă restrânsă, lucru certificat.
+            Experiență tehnică și suport local.
           </h2>
           <p className="section-subtitle mx-auto text-center">
             Pentru echipamente HVAC contează alegerea corectă, montajul, conformitatea și suportul după vânzare. De aceea combinăm magazinul online cu recomandare tehnică reală.
@@ -118,7 +118,7 @@ export default function WhyUs() {
             ))}
           </div>
           <p className="mt-5 text-sm font-medium text-dark-300">
-            Certificări: ISO 9001 · F-Gas / AGFR
+            Consultanță, montaj și mentenanță HVAC
           </p>
         </div>
       </div>

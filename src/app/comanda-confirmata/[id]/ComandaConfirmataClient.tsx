@@ -114,14 +114,14 @@ export default function ComandaConfirmataClient() {
           {/* Success banner */}
           <div className="mb-8 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 p-8 text-center text-white shadow-lg">
             <CheckCircle2 size={56} className="mx-auto mb-4" />
-            <h1 className="mb-2 font-heading text-3xl font-bold">Comanda a fost plasată!</h1>
-            <p className="text-lg text-green-100">Mulțumim, {order.first_name}! Comanda #{ref} a fost înregistrată.</p>
+            <h1 className="mb-2 font-heading text-3xl font-bold">Cererea de comandă a fost primită!</h1>
+            <p className="text-lg text-green-100">Mulțumim, {order.first_name}! Cererea #{ref} a fost înregistrată. Acceptarea se transmite separat.</p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
             {/* Payment instructions */}
             <div className="card md:col-span-2">
-              {isTransfer ? (
+              {isTransfer && ['confirmat','in-livrare'].includes(order.status) ? (
                 <>
                   <div className="mb-4 flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100">
@@ -146,7 +146,7 @@ export default function ComandaConfirmataClient() {
                       <div className="flex justify-between"><span>Referință obligatorie</span><span className="font-bold text-blue-700">Comanda #{ref}</span></div>
                       <div className="flex justify-between border-t border-blue-200 pt-2"><span className="font-semibold">Sumă de plată</span><span className="font-bold text-dark">{fmt(order.total)}</span></div>
                     </div>
-                    <p className="text-xs text-blue-600 border-t border-blue-200 pt-2">Comanda se confirmă și se expediază după recepționarea plății. Vei primi o confirmare pe email.</p>
+                    <p className="text-xs text-blue-600 border-t border-blue-200 pt-2">Detaliile expedierii se stabilesc după confirmarea plății.</p>
                   </div>
                 </>
               ) : (
@@ -155,11 +155,11 @@ export default function ComandaConfirmataClient() {
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-100">
                       <Truck size={20} className="text-green-600" />
                     </div>
-                    <h2 className="font-heading text-xl font-bold text-dark">Plată la livrare (ramburs)</h2>
+                    <h2 className="font-heading text-xl font-bold text-dark">{isTransfer ? 'Transfer bancar – în așteptare' : 'Plată la livrare (ramburs)'}</h2>
                   </div>
                   <div className="rounded-xl bg-green-50 border border-green-200 p-5 space-y-2 text-sm text-dark-300">
                     <p className="font-medium text-green-800">Nu e necesară nicio acțiune din partea ta acum.</p>
-                    <p>Vei achita <strong className="text-dark">{fmt(order.total)}</strong> curierului în numerar la primirea coletului.</p>
+                    <p>Nu efectua plăți înainte de acceptarea expresă și comunicarea condițiilor finale.</p>
                     <p>Te vom contacta la <strong className="text-dark">{order.phone}</strong> pentru a confirma comanda și a stabili livrarea.</p>
                   </div>
                 </>

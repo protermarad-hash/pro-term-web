@@ -16,12 +16,12 @@ import Footer from '@/components/Footer';
 export const metadata: Metadata = {
   title: 'Montaj Aer Condiționat Arad și Timișoara | PRO TERM SRL',
   description:
-    'Montaj standard aer condiționat în Arad și Timișoara de la 750 RON cu TVA. Echipă F-Gas autorizată, garanție 12 luni. Tarife pentru 9000, 18000 și 24000 BTU.',
+    'Montaj standard aer condiționat în Arad și Timișoara de la 750 RON cu TVA. Echipă locală specializată, garanție 12 luni. Tarife pentru 9000, 18000 și 24000 BTU.',
   alternates: { canonical: 'https://pro-term.ro/servicii/montaj' },
   openGraph: {
     title: 'Montaj Aer Condiționat Arad și Timișoara | PRO TERM SRL',
     description:
-      'Montaj profesional aer condiționat în Arad și Timișoara. De la 750 RON, garanție 12 luni, tehnicieni F-Gas autorizați.',
+      'Montaj profesional aer condiționat în Arad și Timișoara. De la 750 RON, garanție 12 luni, tehnicieni specializați.',
     url: 'https://pro-term.ro/servicii/montaj',
   },
   robots: { index: true, follow: true },
@@ -90,7 +90,7 @@ const schemaJson = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Montaj Standard Aer Condiționat',
-  description: 'Montaj profesional aer condiționat în Arad și județul Arad. Echipă certificată F-Gas.',
+  description: 'Montaj profesional aer condiționat în Arad și județul Arad. Tipul intervenției se confirmă în funcție de echipament.',
   provider: {
     '@type': 'LocalBusiness',
     name: 'PRO TERM SRL',
@@ -134,12 +134,12 @@ export default function MontajPage() {
                   <br className="hidden md:block" /> Aer Condiționat
                 </h1>
                 <p className="mt-4 max-w-xl text-dark-300 leading-relaxed">
-                  Echipă certificată F-Gas/AGFR cu 25 ani experiență. Instalare profesională cu garanție 12 luni. Disponibil în Arad și județul Arad.
+                  Echipă locală cu experiență HVAC din 1999. Instalare profesională cu garanție 12 luni. Disponibil în Arad și județul Arad.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {[
-                    { icon: <Award size={13} />, label: 'ISO 9001' },
-                    { icon: <ShieldCheck size={13} />, label: 'F-Gas Autorizat' },
+                    { icon: <Award size={13} />, label: 'Consultanță tehnică' },
+                    { icon: <ShieldCheck size={13} />, label: 'Montaj cu programare' },
                     { icon: <CheckCircle2 size={13} />, label: 'Garanție 12 luni' },
                   ].map((b) => (
                     <div key={b.label} className="flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-bold text-primary">
