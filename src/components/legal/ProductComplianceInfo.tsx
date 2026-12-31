@@ -12,9 +12,9 @@ export default function ProductComplianceInfo({ product }: { product: Product })
       <h2 className="font-heading text-lg font-bold text-dark">Documentație și siguranță</h2>
       {doc && <div className="mt-3 space-y-3">
         <p><strong>Model:</strong> {doc.model}</p>
-        {doc.labelImage && doc.labelPdf && <a className="block w-fit" href={doc.labelPdf} target="_blank" rel="noopener noreferrer">
+        {doc.labelImage && <a className="block w-fit" href={doc.labelPdf || doc.labelImage} target="_blank" rel="noopener noreferrer">
           <Image src={doc.labelImage} alt={`Eticheta energetică oficială – ${doc.model}`} width={160} height={260} className="h-auto w-36 border border-slate-200" />
-          <span className="underline text-primary">Eticheta energetică (PDF)</span>
+          <span className="underline text-primary">Eticheta energetică ({doc.labelPdf ? 'PDF' : 'JPG'})</span>
         </a>}
         {doc.fichePdf && <a className="block font-semibold text-primary underline" href={doc.fichePdf} target="_blank" rel="noopener noreferrer">Fișa produsului în limba română (PDF)</a>}
         <a className="block font-semibold text-primary underline" href={doc.sourceUrl} target="_blank" rel="noopener noreferrer">{doc.sourceLabel}</a>
