@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { trackEvent } from '@/lib/analytics';
 import { Phone, Mail, MapPin, Send, Clock, UserRound, Loader2, AlertTriangle } from 'lucide-react';
 
 const contactInfo = [
@@ -93,6 +94,7 @@ export default function Contact() {
 
       if (response.ok && payload.ok) {
         setStatus('success');
+        trackEvent('generate_lead', { form: 'contact', service: form.service || 'nespecificat' });
         setForm(emptyForm);
         setHoneypot('');
       } else {
