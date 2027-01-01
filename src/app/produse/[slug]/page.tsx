@@ -1,5 +1,6 @@
+import { COMPLIANCE_PREVIEW, PREVIEW_PRODUCTS } from '@/lib/compliance-preview';
 import { cache } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { dbProductToProduct } from '@/lib/supabase';
 import { getSupabaseServiceClient } from '@/lib/supabase-admin';
@@ -16,6 +17,7 @@ const PRODUCT_COLUMNS =
   'id, slug, name, brand, category, btu, capacity_label, price, price_label, original_price, rating, reviews, is_new, is_bestseller, energy_class, description, features, specs, smartbill_code, manage_stock, stock_status, stock_qty, image_url, gallery_images, active, created_at, updated_at';
 
 const getProductData = cache(async (slug: string) => {
+  if (COMPLIANCE_PREVIEW) { const product = PREVIEW_PRODUCTS.find(p => p.slug === slug); return product ? {product,guarantee:EMPTY_GUARANTEE_INFO,related: PREVIEW_PRODUCTS.filter(p => p.id !== product.id)} : null; }
   const supabase = getSupabaseServiceClient({ noStore: true });
   if (!supabase) return null;
 
@@ -36,6 +38,7 @@ const getProductData = cache(async (slug: string) => {
     .eq('active', true)
     .eq('category', data.category)
     .neq('id', data.id)
+    .neq('slug','montaj-standard-aer-conditionat-9000-12000-btu-pro-term-9000-1780827706832')
     .limit(4);
 
   const guarantees = await fetchProductGuaranteeInfo(supabase, [data.id]);
@@ -61,7 +64,7 @@ function buildSeoDescription(product: Product): string {
   const parts: string[] = [`${product.brand} ${CATEGORY_LABEL[product.category]}`];
   if (product.btu) parts.push(`${product.btu.toLocaleString('ro-RO')} BTU`);
   if (product.energyClass) parts.push(`Clasa ${product.energyClass}`);
-  parts.push('Dealer autorizat PRO TERM — montaj și service în Arad și Timiș.');
+  parts.push('PRO TERM — montaj și service în Arad și Timiș.');
   return parts.join(', ');
 }
 
@@ -101,6 +104,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function ProductPage({ params }: { params: { slug: string } }) {
+  if (params.slug === 'montaj-standard-aer-conditionat-9000-12000-btu-pro-term-9000-1780827706832') permanentRedirect('/produse/montaj-standard-9000-12000-btu');
   const data = await getProductData(params.slug);
 
   if (!data) notFound();

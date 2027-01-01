@@ -108,7 +108,7 @@ export default function MontajUpsellModal() {
             <ul className="space-y-1.5">
               {[
                 'Traseu frigorific 3 m inclus',
-                'Echipă certificată F-Gas/AGFR',
+                'Montaj în condițiile certificărilor aplicabile',
                 'Garanție instalare 12 luni',
                 'Disponibil în Arad și județ',
               ].map((item) => (

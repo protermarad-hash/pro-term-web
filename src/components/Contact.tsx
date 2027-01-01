@@ -31,7 +31,7 @@ const contactInfo = [
   {
     icon: Clock,
     label: 'Program',
-    value: 'Lun–Vin: 8:00–18:00 | Urgențe: 24/7',
+    value: 'Lun–Vin: 8:00–18:00 · intervenții în funcție de programare',
     href: null,
   },
 ];
@@ -178,12 +178,12 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-dark-300 mb-1">
+                    <label htmlFor="field-name" className="block text-sm font-medium text-dark-300 mb-1">
                       Nume complet *
                     </label>
                     <input
                       type="text"
-                      name="name"
+                      id="field-name" name="name"
                       required
                       disabled={isSubmitting}
                       value={form.name}
@@ -193,12 +193,12 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-dark-300 mb-1">
+                    <label htmlFor="field-phone" className="block text-sm font-medium text-dark-300 mb-1">
                       Telefon *
                     </label>
                     <input
                       type="tel"
-                      name="phone"
+                      id="field-phone" name="phone"
                       required
                       disabled={isSubmitting}
                       value={form.phone}
@@ -210,12 +210,12 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-dark-300 mb-1">
+                  <label htmlFor="field-email" className="block text-sm font-medium text-dark-300 mb-1">
                     Email
                   </label>
                   <input
                     type="email"
-                    name="email"
+                    id="field-email" name="email"
                     disabled={isSubmitting}
                     value={form.email}
                     onChange={handleChange}
@@ -225,11 +225,11 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-dark-300 mb-1">
+                  <label htmlFor="field-service" className="block text-sm font-medium text-dark-300 mb-1">
                     Ce te interesează?
                   </label>
                   <select
-                    name="service"
+                    id="field-service" name="service"
                     disabled={isSubmitting}
                     value={form.service}
                     onChange={handleChange}
@@ -246,11 +246,11 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-dark-300 mb-1">
+                  <label htmlFor="field-message" className="block text-sm font-medium text-dark-300 mb-1">
                     Detalii produs / spațiu
                   </label>
                   <textarea
-                    name="message"
+                    id="field-message" name="message"
                     rows={4}
                     disabled={isSubmitting}
                     value={form.message}

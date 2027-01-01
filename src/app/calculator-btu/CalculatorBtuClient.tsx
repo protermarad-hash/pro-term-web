@@ -363,7 +363,7 @@ function ResultCard({ result, products, loadingProducts, onReset }: ResultCardPr
         <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-green-100 text-xl">🔧</div>
         <div className="flex-1">
           <p className="font-semibold text-dark text-sm">Montaj disponibil în județul Arad și Timiș</p>
-          <p className="text-xs text-dark-300">Preț montaj standard de la 750 RON. Tehnicieni certificați F-Gas, garanție 2 ani.</p>
+          <p className="text-xs text-dark-300">Preț montaj standard de la 750 RON. Montaj în condițiile ofertei confirmate.</p>
         </div>
         <Link href="/#contact" className="flex-shrink-0 rounded-xl bg-green-600 px-3 py-2 text-xs font-bold text-white hover:bg-green-700">
           Solicită ofertă

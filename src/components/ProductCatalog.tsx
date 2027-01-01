@@ -53,7 +53,7 @@ export default function ProductCatalog({ products }: { products: Product[] }) {
   const [selectedCategories, setSelectedCategories] = useState<Set<Category>>(new Set());
   const [selectedBTU, setSelectedBTU] = useState<Set<number>>(new Set());
   const [showQuoteOnly, setShowQuoteOnly] = useState(false);
-  const [sort, setSort] = useState<SortKey>('rating');
+  const [sort, setSort] = useState<SortKey>('pret-asc');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [quickBrand, setQuickBrand] = useState<Brand | null>(null);
 

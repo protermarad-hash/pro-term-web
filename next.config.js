@@ -1,5 +1,9 @@
+const compliancePreview = process.env.VERCEL_ENV
+  ? process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'feature/website-compliance-2027'
+  : process.env.NEXT_PUBLIC_COMPLIANCE_PREVIEW === '1';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { NEXT_PUBLIC_COMPLIANCE_PREVIEW: compliancePreview ? '1' : '0' },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

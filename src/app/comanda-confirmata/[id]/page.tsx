@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import ComandaConfirmataClient from './ComandaConfirmataClient';
 
 export const metadata: Metadata = {
-  title: 'Comandă confirmată',
+  title: 'Cerere de comandă primită',
   robots: { index: false, follow: false },
 };
 

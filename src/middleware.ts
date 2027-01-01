@@ -1,8 +1,10 @@
+import { COMPLIANCE_PREVIEW } from '@/lib/compliance-preview';
 import { NextResponse, type NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
   const response = NextResponse.next();
   const pathname = request.nextUrl.pathname;
+  if (COMPLIANCE_PREVIEW && (pathname === '/api' || pathname.startsWith('/api/'))) return NextResponse.json({ error: 'API dezactivat în versiunea de test.' }, {status:503,headers:{'Cache-Control':'no-store'}});
 
   const shouldDisableCache =
     pathname === '/admin' ||
@@ -22,5 +24,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/produse/:path*', '/api/products/:path*'],
+  matcher: ['/admin/:path*', '/api/:path*', '/produse/:path*', '/api/products/:path*'],
 };

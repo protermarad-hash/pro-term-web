@@ -1,3 +1,4 @@
+import { COMPLIANCE_PREVIEW, PREVIEW_PRODUCTS } from '@/lib/compliance-preview';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -39,8 +40,8 @@ const blackEditionIds = [
 
 async function BlackEdition() {
   const supabase = getSupabaseServiceClient();
-  if (!supabase) return null;
-  const { data, error } = await supabase.from('products')
+  if (!supabase && !COMPLIANCE_PREVIEW) return null;
+  const { data, error } = COMPLIANCE_PREVIEW ? {data:PREVIEW_PRODUCTS.map(p => ({id:p.id,slug:p.slug,name:p.name,price:p.price,image_url:null,stock_qty:0,stock_status:'low_stock'})),error:null} : await supabase!.from('products')
     .select('id,slug,name,price,image_url,stock_qty,stock_status')
     .in('id', blackEditionIds)
     .eq('active', true)

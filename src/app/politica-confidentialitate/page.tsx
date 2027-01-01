@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://pro-term.ro/politica-confidentialitate' },
 };
 
-const updatedAt = '06.06.2026';
+const updatedAt = '30.12.2026';
 
 export default function PrivacyPolicyPage() {
   return (
@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
 
               <h2>1. Operatorul de date</h2>
               <p>
-                Operatorul datelor personale este SC PRO TERM SRL, cu sediul/activitatea în Arad, România, reprezentată de Herman Sebastian. Pentru solicitări privind datele personale ne puteți contacta la <a href="mailto:office@pro-term.ro">office@pro-term.ro</a> sau telefonic la <a href="tel:+40749025610">0749 025 610</a>.
+                Operatorul datelor personale este SC PRO TERM SRL, cu sediul social în Aleea Neptun nr. 4, bl. Y3, etaj 7, ap. 31, Arad, România, CUI 11355602, reprezentată de Herman Sebastian. Pentru solicitări privind datele personale ne puteți contacta la <a href="mailto:office@pro-term.ro">office@pro-term.ro</a> sau telefonic la <a href="tel:+40749025610">0749 025 610</a>.
               </p>
 
               <h2>2. Ce date putem prelucra</h2>
@@ -70,9 +70,9 @@ export default function PrivacyPolicyPage() {
                 <li>servicii de facturare, contabilitate și gestiune;</li>
                 <li>curieri, furnizori sau parteneri implicați în livrare, montaj, service sau garanție;</li>
                 <li>autorități publice, dacă există obligații legale;</li>
-                <li>platforme de plată, dacă vor fi activate plăți online.</li>
+                <li>servicii de plată numai în măsura în care o metodă de plată este activată și utilizată; la acest moment plata cu cardul online nu este disponibilă.</li>
               </ul>
-              <p>Nu vindem datele personale către terți.</p>
+              <p>Nu vindem datele personale către terți. Pentru funcționarea site-ului utilizăm servicii de găzduire Vercel, gestiune a conturilor și a comenzilor Supabase, transmitere de e-mailuri Resend și, cu acordul pentru analiză, Google Analytics. Dacă prelucrarea implică transferuri în afara SEE, se aplică mecanismul de transfer legal relevant și garanțiile corespunzătoare; detaliile pot fi solicitate operatorului. Datele din formulare nu sunt transmise ca date de identificare către Google Analytics.</p>
 
               <h2>6. Durata păstrării datelor</h2>
               <p>
@@ -89,7 +89,7 @@ export default function PrivacyPolicyPage() {
                 <li>dreptul la portabilitatea datelor;</li>
                 <li>dreptul de opoziție;</li>
                 <li>dreptul de retragere a consimțământului, când prelucrarea se bazează pe consimțământ;</li>
-                <li>dreptul de a depune plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal.</li>
+                <li>dreptul de a depune plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro/" target="_blank" rel="noopener noreferrer">dataprotection.ro</a>).</li>
               </ul>
 
               <h2>8. Securitatea datelor</h2>

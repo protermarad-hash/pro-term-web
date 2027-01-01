@@ -19,11 +19,11 @@ import Footer from '@/components/Footer';
 export const metadata: Metadata = {
   title: 'Servicii Aer Condiționat Arad și Timiș | PRO TERM SRL',
   description:
-    'Montaj, service, revizie, igienizare aer condiționat în Arad și Timiș. Echipă F-Gas autorizată, 25 ani experiență. PRO TERM SRL — 0749 025 610.',
+    'Montaj, service, revizie, igienizare aer condiționat în Arad și Timiș. Echipă locală specializată, 25 ani experiență. PRO TERM SRL — 0749 025 610.',
   alternates: { canonical: 'https://pro-term.ro/servicii' },
   openGraph: {
     title: 'Servicii Aer Condiționat Arad | PRO TERM SRL',
-    description: 'Montaj, service, revizie și igienizare AC în Arad și Timiș. Echipă certificată F-Gas.',
+    description: 'Montaj, service, revizie și igienizare AC în Arad și Timiș. Tipul intervenției se confirmă în funcție de echipament.',
     url: 'https://pro-term.ro/servicii',
   },
   robots: { index: true, follow: true },
@@ -127,10 +127,10 @@ export default function ServiciiPage() {
             </h1>
             <p className="mt-4 max-w-2xl leading-relaxed text-dark-300">
               Montaj, service, revizie și igienizare pentru aparate de aer condiționat în Arad și Timiș.
-              Echipă certificată F-Gas/AGFR cu 25 de ani experiență.
+              Echipă locală cu experiență HVAC din 1999.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {['ISO 9001', 'F-Gas Autorizat', 'Garanție 12 luni', '25 ani experiență'].map((b) => (
+              {['Consultanță tehnică', 'Garanție 12 luni', '25 ani experiență'].map((b) => (
                 <span
                   key={b}
                   className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-bold text-primary"

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://pro-term.ro/politica-retur' },
 };
 
-const updatedAt = '07.06.2026';
+const updatedAt = '30.12.2026';
 
 export default function ReturnPolicyPage() {
   return (
@@ -41,28 +41,26 @@ export default function ReturnPolicyPage() {
               </p>
 
               <h2>3. Produse și servicii care pot avea limitări la retur</h2>
-              <p>Pot exista limitări sau excepții pentru:</p>
+              <p>Excepțiile sunt cele prevăzute de art. 16 din OUG nr. 34/2014, în măsura în care se aplică efectiv:</p>
               <ul>
-                <li>produse montate, instalate, puse în funcțiune sau folosite peste limita verificării normale;</li>
-                <li>produse comandate special pentru client sau configurate/personalizate;</li>
-                <li>produse care nu mai pot fi vândute ca noi din cauza manipulării, deteriorării, lipsei ambalajului sau accesoriilor;</li>
-                <li>materiale tăiate la dimensiune, trasee frigorifice, kituri sau accesorii adaptate lucrării;</li>
-                <li>servicii deja prestate integral, cum ar fi constatare, deplasare, montaj, service sau punere în funcțiune, dacă au fost începute cu acordul expres al consumatorului în condițiile legii.</li>
+                <li>bunuri realizate conform specificațiilor consumatorului sau personalizate în mod clar (o comandă obișnuită la furnizor nu este, prin ea însăși, personalizare);</li>
+                <li>bunuri care, după livrare, sunt amestecate inseparabil cu alte elemente, potrivit naturii lor;</li>
+                <li>servicii executate integral, atunci când prestarea a început cu acordul expres prealabil al consumatorului și cu confirmarea că ia cunoștință de pierderea dreptului de retragere după executarea integrală, în condițiile legii.</li>
               </ul>
-
+              <p>Desigilarea, instalarea, punerea în funcțiune sau lipsa ambalajului nu exclud automat retragerea. Dacă manipularea depășește ceea ce este necesar pentru a stabili natura, caracteristicile și funcționarea bunului, poate exista o diminuare a valorii, evaluată și justificată individual. Pentru servicii începute în termenul de retragere la cererea expresă a consumatorului, plata proporțională se aplică numai în condițiile legii.</p>
               <h2>4. Condiția produsului returnat</h2>
               <p>
-                Produsul trebuie returnat, pe cât posibil, în ambalajul original, cu toate accesoriile, documentele și etichetele primite. Clientul poate fi responsabil pentru diminuarea valorii produsului dacă acesta a fost manipulat peste ceea ce era necesar pentru verificarea naturii, caracteristicilor și funcționării sale.
+                Returnați bunul fără întârziere nejustificată și în maximum 14 zile de la comunicarea retragerii, dacă PRO TERM nu s-a oferit să îl ridice. Ambalajul original este recomandat pentru protecția la transport, dar nu este o condiție automată a retragerii. Includeți accesoriile și documentele primite, dacă sunt disponibile. Clientul poate fi responsabil pentru diminuarea valorii produsului dacă acesta a fost manipulat peste ceea ce era necesar pentru verificarea naturii, caracteristicilor și funcționării sale.
               </p>
 
               <h2>5. Costul transportului pentru retur</h2>
               <p>
-                Costul transportului pentru retur poate fi suportat de client, cu excepția cazurilor în care legea sau oferta confirmată prevede altfel ori produsul este neconform/imputabil comerciantului. Costurile suplimentare necomunicate anterior nu vor fi puse în sarcina consumatorului.
+                Consumatorul suportă numai costurile directe de returnare dacă a fost informat în prealabil și PRO TERM nu a acceptat să le suporte. Pentru bunurile care nu pot fi returnate în mod normal prin poștă, costul sau estimarea costului se comunică înainte de încheierea contractului. Dacă aceasta nu a fost comunicată, consumatorul nu suportă costul respectiv. Pentru neconformități, se aplică garanția legală, fără costuri de aducere la conformitate.
               </p>
 
               <h2>6. Rambursarea</h2>
               <p>
-                Rambursarea se face conform legislației aplicabile, fără întârziere nejustificată și, de regulă, în maximum 14 zile de la data la care PRO TERM este informat despre decizia de retragere. Rambursarea poate fi amânată până la primirea produsului returnat sau până la primirea dovezii de expediere, după caz.
+                Rambursarea se face conform legislației aplicabile, fără întârziere nejustificată și cel târziu în 14 zile de la data la care PRO TERM este informat despre decizia de retragere. Rambursăm și costul livrării standard inițiale (nu diferența pentru metoda mai scumpă aleasă de consumator). La vânzarea de bunuri, dacă nu ne-am oferit să le ridicăm, putem amâna rambursarea până la recepție sau primirea dovezii de expediere, oricare intervine prima.
               </p>
               <p>
                 Rambursarea se face prin aceeași metodă de plată folosită la tranzacția inițială, cu excepția cazului în care consumatorul acceptă expres o altă metodă și aceasta nu generează costuri suplimentare pentru consumator.
@@ -70,12 +68,12 @@ export default function ReturnPolicyPage() {
 
               <h2>7. Produse defecte sau neconforme</h2>
               <p>
-                Dacă produsul primit este defect, deteriorat sau neconform, vă rugăm să ne contactați cât mai rapid cu fotografii, factură și detalii despre problemă. Vom analiza situația și vom propune reparație, înlocuire, retur sau altă soluție conform legii și garanției aplicabile.
+                Dacă produsul primit este defect, deteriorat sau neconform, contactați-ne cu detalii și, dacă sunt disponibile, fotografii și orice dovadă a achiziției. Lipsa facturii ori a certificatului nu împiedică înregistrarea sesizării. Vom analiza situația și vom propune reparație, înlocuire, retur sau altă soluție conform legii și garanției aplicabile.
               </p>
 
               <h2>8. Relația cu garanția</h2>
               <p>
-                Returul nu înlocuiește garanția. Pentru defecte apărute în perioada de garanție, se aplică procedurile de garanție ale producătorului/importatorului și condițiile din certificatul de garanție.
+                Returul nu înlocuiește garanția. PRO TERM răspunde în calitate de vânzător pentru garanția legală de conformitate. Garanțiile comerciale suplimentare nu reduc drepturile legale. Consultați <Link href="/garantii">Garanții și drepturile consumatorului</Link>.
               </p>
 
               <h2>9. Contact</h2>

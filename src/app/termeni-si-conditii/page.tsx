@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://pro-term.ro/termeni-si-conditii' },
 };
 
-const updatedAt = '04.10.2026';
+const updatedAt = '30.12.2026';
 
 export default function TermsPage() {
   return (
@@ -60,7 +60,7 @@ export default function TermsPage() {
 
               <h2>5. Comenzi și cereri de ofertă</h2>
               <p>
-                O comandă sau cerere transmisă prin site nu reprezintă automat acceptare contractuală până la confirmarea acesteia de către PRO TERM. Confirmarea poate fi transmisă prin telefon, e-mail, WhatsApp sau alt canal agreat.
+                O comandă sau cerere transmisă prin site nu reprezintă automat acceptare contractuală până la confirmarea acesteia de către PRO TERM. Mesajul automat de primire nu reprezintă acceptarea. Confirmarea contractuală și informațiile precontractuale se transmit pe un suport durabil, de regulă prin e-mail, înainte de solicitarea plății.
               </p>
               <p>
                 Înainte de transmiterea unei comenzi sau cereri, clientul poate verifica și corecta datele introduse. Pentru produsele care necesită montaj, PRO TERM poate solicita informații suplimentare despre locație, spațiu, traseu, alimentare electrică, acces și condițiile reale de instalare.
@@ -71,7 +71,7 @@ export default function TermsPage() {
 
               <h2>6. Plată, facturare și mijloace de plată</h2>
               <p>
-                Plata se poate face conform metodelor comunicate la confirmarea comenzii sau ofertei. Metodele disponibile pot include transfer bancar, plată numerar la livrare/intervenție sau alte metode comunicate punctual. Factura se emite pe baza datelor furnizate de client. Clientul este responsabil pentru corectitudinea datelor de facturare.
+                Plata se poate face conform metodelor comunicate la confirmarea comenzii sau ofertei. Metodele disponibile în magazin sunt transfer bancar după confirmarea expresă și ramburs. Plata online cu cardul nu este momentan disponibilă. Factura se emite pe baza datelor furnizate de client. Clientul este responsabil pentru corectitudinea datelor de facturare.
               </p>
 
               <h2>7. Livrare, restricții de livrare, montaj și service</h2>
@@ -82,9 +82,10 @@ export default function TermsPage() {
                 La începutul procesului de comandă/ofertare sau înainte de confirmare, clientul va fi informat despre eventualele restricții de livrare/intervenție și despre costurile aplicabile. Clientul are obligația să ofere acces la locație, informații corecte despre spațiu și să asigure condițiile necesare intervenției, dacă acestea au fost comunicate în prealabil.
               </p>
 
+              <p>Pentru echipamentele neînchise ermetic, încărcate cu gaze fluorurate și supuse art. 11 alin. (7) din Regulamentul (UE) 2024/573, vânzarea către utilizatorul final se finalizează numai după verificarea dovezii că instalarea va fi efectuată de o întreprindere certificată conform legii. Clientul poate alege o firmă certificată proprie. Datele și dovezile necesare se verifică înainte de acceptare, nu prin simpla bifare a unei declarații. La achiziția unui echipament electric ori electronic nou se poate solicita preluarea gratuită a celui vechi echivalent, conform paginii <Link href="/livrare-si-plata">Livrare și plată</Link>.</p>
               <h2>8. Servicii începute în perioada de retragere</h2>
               <p>
-                Dacă un consumator solicită expres începerea prestării unui serviciu înainte de expirarea perioadei legale de retragere, PRO TERM poate solicita acordul expres al consumatorului pe un suport durabil și confirmarea că acesta a luat cunoștință de consecințele legale privind dreptul de retragere după prestarea integrală a serviciului.
+                Dacă un consumator solicită expres începerea prestării unui serviciu înainte de expirarea perioadei legale de retragere, PRO TERM solicită acordul expres al consumatorului pe un suport durabil și confirmarea că acesta a luat cunoștință de consecințele legale privind dreptul de retragere după prestarea integrală a serviciului.
               </p>
 
               <h2>9. Garanții, conformitate și asistență post-vânzare</h2>
@@ -106,7 +107,7 @@ export default function TermsPage() {
 
               <h2>10. Retur, retragere și formular de retragere</h2>
               <p>
-                Condițiile de retur și dreptul de retragere sunt prezentate în pagina <Link href="/politica-retur">Politica de retur</Link>. Pentru produse montate, personalizate, folosite sau comandate special, pot exista limitări legale sau tehnice.
+                Condițiile de retur și dreptul de retragere sunt prezentate în pagina <Link href="/politica-retur">Politica de retur</Link>. Se aplică numai excepțiile legale și, dacă este cazul, diminuarea justificată a valorii, descrise în Politica de retur. Montajul sau comanda la furnizor nu exclud automat retragerea.
               </p>
               <p>
                 Consumatorii pot folosi modelul disponibil în pagina <Link href="/formular-retragere">Formular de retragere</Link> sau pot transmite orice declarație neechivocă privind retragerea, în condițiile legii.

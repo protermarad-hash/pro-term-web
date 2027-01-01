@@ -1,5 +1,7 @@
+import { COMPLIANCE_PREVIEW } from './compliance-preview';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { normalizeStockStatus, type Product } from '@/lib/products';
+import { normalizePublicProduct } from '@/lib/catalog-compliance';
 
 // Browser singleton — ensures onAuthStateChange fires correctly across all callers
 let _anonClient: SupabaseClient<any> | null = null;
@@ -35,12 +37,12 @@ export interface DbProduct {
 }
 
 export function isSupabaseConfigured() {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  return !COMPLIANCE_PREVIEW && Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 }
 
 export function getSupabaseAnonClient() {
   // Server-side rendering: never create a browser client
-  if (typeof window === 'undefined') return null;
+  if (COMPLIANCE_PREVIEW || typeof window === 'undefined') return null;
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -107,7 +109,7 @@ export function dbProductToProduct(p: DbProduct): Product {
   const galleryImages = Array.isArray(p.gallery_images) ? p.gallery_images.filter(Boolean) : [];
   const imageUrl = p.image_url ?? galleryImages[0] ?? undefined;
 
-  return {
+  return normalizePublicProduct({
     id: p.id,
     slug: p.slug,
     name: p.name,
@@ -132,7 +134,7 @@ export function dbProductToProduct(p: DbProduct): Product {
     stockQty: p.stock_qty ?? undefined,
     imageUrl,
     galleryImages,
-  };
+  });
 }
 
 export function slugify(input: string) {

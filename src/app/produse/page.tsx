@@ -1,3 +1,4 @@
+import { COMPLIANCE_PREVIEW, PREVIEW_PRODUCTS } from '@/lib/compliance-preview';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Header from '@/components/Header';
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 async function getProducts() {
+  if (COMPLIANCE_PREVIEW) return PREVIEW_PRODUCTS;
   const supabase = getSupabaseServiceClient();
 
   if (!supabase) {
@@ -39,7 +41,7 @@ async function getProducts() {
     return fallbackProducts;
   }
 
-  return data.map(dbProductToProduct);
+  return data.filter(p => p.slug !== 'montaj-standard-aer-conditionat-9000-12000-btu-pro-term-9000-1780827706832').map(dbProductToProduct);
 }
 
 export default async function ProdusePage() {
