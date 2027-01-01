@@ -41,7 +41,7 @@ type SortKey = 'pret-asc' | 'pret-desc' | 'rating' | 'recenzii';
 const SORT_LABELS: Record<SortKey, string> = {
   'pret-asc': 'Preț: mic → mare',
   'pret-desc': 'Preț: mare → mic',
-  rating: 'Cele mai bine cotate',
+  rating: 'Recomandate',
   recenzii: 'Cele mai populare',
 };
 

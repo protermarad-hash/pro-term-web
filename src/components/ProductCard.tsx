@@ -114,22 +114,24 @@ export default function ProductCard({ product }: { product: Product }) {
           {availability.detail && <p className="text-dark-300/90">{availability.detail}</p>}
         </div>
 
-        <div className="mb-4 flex items-center gap-1">
-          <div className="flex">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star
-                key={star}
-                size={12}
-                className={
-                  star <= Math.round(product.rating)
-                    ? 'fill-accent text-accent'
-                    : 'fill-slate-200 text-slate-200'
-                }
-              />
-            ))}
+        {product.reviews > 0 && (
+          <div className="mb-4 flex items-center gap-1">
+            <div className="flex">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <Star
+                  key={star}
+                  size={12}
+                  className={
+                    star <= Math.round(product.rating)
+                      ? 'fill-accent text-accent'
+                      : 'fill-slate-200 text-slate-200'
+                  }
+                />
+              ))}
+            </div>
+            <span className="text-xs text-dark-300">({product.reviews})</span>
           </div>
-          <span className="text-xs text-dark-300">({product.reviews})</span>
-        </div>
+        )}
 
         <div className="mt-auto border-t border-slate-100 pt-4">
           {discountPercent && (

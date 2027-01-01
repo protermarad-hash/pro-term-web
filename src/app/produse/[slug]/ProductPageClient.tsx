@@ -220,19 +220,21 @@ export default function ProductPageClient({ product, guarantee, related }: Props
 
               <h1 className="mb-3 font-heading text-3xl font-bold text-dark">{product.name}</h1>
 
-              <div className="mb-4 flex items-center gap-2">
-                <div className="flex">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star
-                      key={star}
-                      size={16}
-                      className={star <= Math.round(product.rating) ? 'fill-accent text-accent' : 'fill-gray-300 text-gray-300'}
-                    />
-                  ))}
+              {product.reviews > 0 && (
+                <div className="mb-4 flex items-center gap-2">
+                  <div className="flex">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        key={star}
+                        size={16}
+                        className={star <= Math.round(product.rating) ? 'fill-accent text-accent' : 'fill-gray-300 text-gray-300'}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm font-semibold text-dark">{product.rating}</span>
+                  <span className="text-sm text-dark-300">({product.reviews} recenzii)</span>
                 </div>
-                <span className="text-sm font-semibold text-dark">{product.rating}</span>
-                <span className="text-sm text-dark-300">({product.reviews} recenzii)</span>
-              </div>
+              )}
 
               <p className="mb-6 leading-relaxed text-dark-300">{customerDescription || 'Pentru detalii, disponibilitate și recomandarea potrivită spațiului tău, contactează echipa PRO TERM.'}</p>
 

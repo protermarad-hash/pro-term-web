@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
+import { getContactClickEvent, trackEvent } from '@/lib/analytics';
 
 const GA_ID = 'G-58E9WQ01JX';
 const STORAGE_KEY = 'proterm-cookie-consent';
@@ -19,6 +20,19 @@ export default function CookieConsent() {
       setGaEnabled(true);
     }
   }, []);
+
+  // One listener covers every phone, WhatsApp and e-mail link on the site.
+  useEffect(() => {
+    if (!gaEnabled) return;
+    function onClick(event: MouseEvent) {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest('a[href]');
+      const name = getContactClickEvent(link?.getAttribute('href') ?? null);
+      if (name) trackEvent(name);
+    }
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, [gaEnabled]);
 
   function accept() {
     localStorage.setItem(STORAGE_KEY, 'accepted');

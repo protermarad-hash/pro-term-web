@@ -16,6 +16,7 @@ import {
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useCart } from '@/lib/cart-context';
+import { buildPurchaseParams, trackEvent } from '@/lib/analytics';
 import { useAuth } from '@/lib/auth-context';
 import { BRAND_GRADIENT } from '@/lib/products';
 import { calculateShipping, getShippingMessage, SHIPPING_FREE_THRESHOLD } from '@/lib/shipping';
@@ -147,6 +148,8 @@ export default function CheckoutClient() {
         setError(data.error ?? 'Eroare la plasarea comenzii. Încearcă din nou.');
         return;
       }
+
+      trackEvent('purchase', buildPurchaseParams(String(data.orderId), orderItems, grandTotal, shipping));
 
       clearCart();
       router.push(`/comanda-confirmata/${data.orderId}`);
