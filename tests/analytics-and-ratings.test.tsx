@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ProductPageClient from '@/app/produse/[slug]/ProductPageClient';
 import ProductCard from '@/components/ProductCard';
-import { buildPurchaseParams, getContactClickEvent, trackEvent } from '@/lib/analytics';
+import { buildPurchaseParams, getContactClickEvent, isAnalyticsHost, trackEvent } from '@/lib/analytics';
 import { AuthProvider } from '@/lib/auth-context';
 import { CartProvider } from '@/lib/cart-context';
 import { EMPTY_GUARANTEE_INFO } from '@/lib/consumer-guarantee';
@@ -43,6 +43,13 @@ describe('conversion events', () => {
     assert.deepEqual(calls, [['event', 'generate_lead', { form: 'contact' }]]);
     globals.window = { gtag: () => { throw new Error('blocked'); } };
     assert.doesNotThrow(() => trackEvent('purchase'));
+  });
+
+  it('runs only on the production site', () => {
+    for (const host of ['pro-term.ro', 'www.pro-term.ro']) assert.equal(isAnalyticsHost(host), true, host);
+    for (const host of ['frigoterm.ro', 'pro-term-web.vercel.app', 'localhost', 'pro-term.ro.example.com']) {
+      assert.equal(isAnalyticsHost(host), false, host);
+    }
   });
 
   it('recognises phone, WhatsApp and e-mail links only', () => {

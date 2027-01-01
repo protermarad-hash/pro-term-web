@@ -11,6 +11,14 @@ type GtagWindow = Window & {
   gtag?: (command: 'event', name: string, params?: EventParams) => void;
 };
 
+/**
+ * The same code is also published on other addresses (a second site and
+ * previews). Only the production site may report to this Analytics property.
+ */
+export function isAnalyticsHost(hostname: string): boolean {
+  return hostname === 'pro-term.ro' || hostname === 'www.pro-term.ro';
+}
+
 export type ContactClickEvent = 'phone_click' | 'whatsapp_click' | 'email_click';
 
 export function trackEvent(name: string, params: EventParams = {}): void {

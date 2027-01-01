@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
-import { getContactClickEvent, trackEvent } from '@/lib/analytics';
+import { getContactClickEvent, isAnalyticsHost, trackEvent } from '@/lib/analytics';
 
 const GA_ID = 'G-58E9WQ01JX';
 const STORAGE_KEY = 'proterm-cookie-consent';
@@ -17,7 +17,7 @@ export default function CookieConsent() {
     if (!stored) {
       setVisible(true);
     } else if (stored === 'accepted') {
-      setGaEnabled(true);
+      setGaEnabled(isAnalyticsHost(window.location.hostname));
     }
   }, []);
 
@@ -36,7 +36,7 @@ export default function CookieConsent() {
 
   function accept() {
     localStorage.setItem(STORAGE_KEY, 'accepted');
-    setGaEnabled(true);
+    setGaEnabled(isAnalyticsHost(window.location.hostname));
     setVisible(false);
   }
 
