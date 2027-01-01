@@ -6,6 +6,14 @@ const nextConfig = {
       { protocol: 'https', hostname: 'dydzfhyndsdbrhrwvgib.supabase.co' },
     ],
   },
+  async redirects() {
+    // The old shop domain sends visitors here: home to home, any other page to the catalogue.
+    const has = [{ type: 'host', value: '(?:www\\.)?frigoterm\\.ro' }];
+    return [
+      { source: '/', has, destination: 'https://pro-term.ro/', permanent: true },
+      { source: '/:path+', has, destination: 'https://pro-term.ro/produse', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
