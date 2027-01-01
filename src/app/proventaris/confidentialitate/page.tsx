@@ -27,8 +27,8 @@ export default function ProVentarisPrivacyPage() {
               <p>ProVentaris este aplicația internă de lucru a firmei. Această politică privește datele prelucrate prin aplicație; site-ul și magazinul pro-term.ro au <Link href="/politica-confidentialitate">politica lor separată</Link>.</p>
 
               <h2>2. Accesul la Gmail</h2>
-              <p><strong>Stare la 01.01.2027: conectarea Gmail nu este încă activată.</strong> Va fi activată numai după ce aplicația afișează, înaintea conectării, ce date preia, cine le vede și cum sunt folosite, și cere acordul explicit al titularului căsuței.</p>
-              <p>După activare, titularul conectează căsuța prin ecranul de consimțământ Google. Aplicația cere exclusiv permisiunea <code>https://www.googleapis.com/auth/gmail.readonly</code>. Nu trimite, nu șterge, nu modifică și nu marchează mesaje. Preia numai mesajele care corespund filtrelor alese în aplicație (expeditori, etichete, perioadă).</p>
+              <p>Conectarea Gmail este disponibilă numai într-o versiune a aplicației care, înainte de conectare, arată ce date preia, cine le vede și cum sunt folosite și cere acordul explicit. Aplicația păstrează acordul, titularul căsuței (persoana care finalizează autorizarea Google), data și versiunea informării. Fără un acord valid nu se preiau mesaje. Titularul conectează numai o căsuță proprie sau pe care este autorizat de firmă să o conecteze.</p>
+              <p>Conectarea se face prin ecranul de consimțământ Google. Aplicația cere exclusiv permisiunea <code>https://www.googleapis.com/auth/gmail.readonly</code>. Nu trimite, nu șterge, nu modifică și nu marchează mesaje. Preia numai mesajele care corespund filtrelor alese în aplicație (expeditori, etichete, perioadă).</p>
 
               <h2>3. Datele din Gmail prelucrate și păstrate</h2>
               <ul>
@@ -45,15 +45,17 @@ export default function ProVentarisPrivacyPage() {
               <p>Datele sunt folosite numai pentru funcțiile vizibile ale aplicației: preluarea solicitărilor și documentelor, asocierea lor cu clienți și lucrări, ofertare și service. Temeiurile sunt executarea contractelor și demersurile precontractuale, obligațiile legale și interesul legitim al firmei de a-și organiza activitatea.</p>
 
               <h2>5. Inteligență artificială</h2>
-              <p><strong>Datele preluate din Gmail nu sunt transmise către servicii de inteligență artificială.</strong> O asemenea funcție va fi activată numai cu informare și acord explicit date în aplicație și după actualizarea acestei politici. Datele din Gmail nu sunt folosite pentru dezvoltarea sau antrenarea de modele de inteligență artificială.</p>
-              <p>Alte funcții ale aplicației (de exemplu asistentul de ofertare) pot trimite către OpenAI textele și documentele introduse de un utilizator, când acesta folosește funcția.</p>
+              <p><strong>Datele din Gmail ajung la un serviciu de inteligență artificială numai cu un acord separat al titularului căsuței, pentru documentele alese.</strong> Înainte de acord, aplicația arată destinația (OpenAI, prin serverul ProVentaris), scopul, retenția și lista documentelor. Se trimit expeditorul, subiectul și conținutul documentelor aprobate, pentru ca funcțiile AI ale aplicației (ciornă de ofertă, asistent, extragerea datelor din document) să le citească; un om verifică rezultatul.</p>
+              <p>Protecția se aplică pe server: un fișier primit prin Gmail rămâne protejat și dacă este salvat într-un proiect sau încărcat din nou, cât timp conținutul fișierului este identic. Refuzul nu blochează importul și procesarea manuală. Acordul poate fi retras oricând: de atunci nu se mai transmite nimic, iar conversațiile AI începute anterior se închid. Datele deja transmise nu pot fi retrase de la OpenAI; se aplică retenția de la punctul 8.</p>
+              <p>Regulile Limited Use se aplică datelor primite de la Google oriunde ajung în aplicație. Utilizatorilor le este interzis să mute conținut din mesaje sau documente Gmail într-o funcție AI fără acordul titularului, inclusiv prin copiere manuală ori modificarea fișierului; verificarea automată a aplicației identifică fișierele primite după conținutul lor.</p>
+              <p>Datele din Gmail nu sunt folosite pentru dezvoltarea sau antrenarea de modele de inteligență artificială. Alte funcții ale aplicației pot trimite către OpenAI textele și documentele introduse de un utilizator, când acesta folosește funcția.</p>
 
               <h2>6. Cine primește datele</h2>
-              <p>Utilizatorii autorizați ai firmei, conform drepturilor fiecăruia. Furnizorii care prelucrează date în numele nostru: Google Cloud / Firebase (găzduire și autentificare) și OpenAI (numai pentru funcțiile de la punctul 5). Nu vindem datele, nu le folosim pentru publicitate și nu le folosim pentru evaluarea bonității. Le comunicăm autorităților numai când legea o cere.</p>
+              <p>Datele preluate din Gmail sunt vizibile implicit numai titularului căsuței. Colegii autorizați le văd doar dacă titularul le partajează (pentru anumiți expeditori sau mesaj cu mesaj); drepturile din aplicație nu înlocuiesc această partajare. Aceste protecții însoțesc documentul și după asocierea lui cu un proiect, cu dosarul unui angajat sau cu o lucrare: fișierul primit prin Gmail rămâne vizibil numai titularului și persoanelor cu care acesta îl partajează, iar retragerea partajării închide accesul și la copiile salvate. O fișă de lucru (de exemplu o sesizare de service) se creează din mesaj numai prin confirmarea explicită a titularului sau a unei persoane căreia titularul i-a partajat mesajul și face parte apoi din evidența firmei. Furnizorii care prelucrează date în numele nostru: Google Cloud / Firebase (găzduire și autentificare) și OpenAI (numai pentru funcțiile de la punctul 5). Nu vindem datele, nu le folosim pentru publicitate și nu le folosim pentru evaluarea bonității. Le comunicăm autorităților numai când legea o cere.</p>
 
               <h2>7. Utilizarea datelor primite de la Google (Limited Use)</h2>
               <p lang="en"><em>ProVentaris&apos;s use and transfer to any other app of information received from Google APIs will adhere to the <a href={googlePolicy}>Google API Services User Data Policy</a>, including the Limited Use requirements.</em></p>
-              <p>Folosim datele numai pentru funcțiile descrise aici și nu le transferăm în alte scopuri. Persoanele autorizate ale firmei vor vedea mesajele preluate numai pe baza acordului explicit al titularului căsuței, dat în aplicație; în rest, datele sunt consultate doar din motive de securitate sau când legea o cere.</p>
+              <p>Folosim datele numai pentru funcțiile descrise aici și nu le transferăm în alte scopuri. Alte persoane decât titularul văd mesajele preluate numai pe baza acordului explicit al acestuia, dat în aplicație; în rest, datele sunt consultate doar din motive de securitate sau când legea o cere.</p>
 
               <h2>8. Transferuri internaționale</h2>
               <ul>
@@ -67,6 +69,7 @@ export default function ProVentarisPrivacyPage() {
               <ul>
                 <li>Autorizarea în curs de conectare: 10 minute.</li>
                 <li>Cheia de acces Gmail: până la deconectare.</li>
+                <li>Evidența acordurilor (titular, dată, versiune, partajări, retrageri): cât timp sunt păstrate datele preluate și cel mult 3 ani după deconectare; ștergerea o efectuează un administrator.</li>
                 <li>Copia temporară de prelucrare: este ștearsă după prelucrarea reușită; dacă prelucrarea eșuează repetat, rămâne până când un administrator o reia sau o șterge.</li>
                 <li>Documente justificative contabile: 5 ani, calculați de la 1 iulie a anului următor exercițiului financiar în care au fost întocmite.</li>
                 <li>Documente și date legate de contracte și lucrări: cât timp sunt necesare pentru executare, garanții și apărarea drepturilor, în mod obișnuit până la 3 ani de la încheierea lor, cu excepția termenelor legale mai lungi.</li>
@@ -85,7 +88,7 @@ export default function ProVentarisPrivacyPage() {
               <p>Datele pe care legea ne obligă să le păstrăm nu pot fi șterse înainte de termen. Datele șterse mai pot exista în copiile de rezervă până la expirarea lor; dacă restaurăm o copie, ștergerea se aplică din nou.</p>
 
               <h2>11. Securitate și deconectare</h2>
-              <p>Datele sunt criptate în tranzit și în repaus, iar accesul se face cu cont și drepturi. Căsuța poate fi deconectată din aplicație: autorizarea este revocată la Google și cheia de acces este ștearsă; documentele deja preluate rămân până la ștergere conform punctelor 9 și 10. Accesul poate fi revocat și din <a href="https://myaccount.google.com/permissions">contul Google</a>.</p>
+              <p>Datele sunt criptate în tranzit și în repaus, iar accesul se face cu cont și drepturi. Titularul poate opri partajarea, poate retrage acordul pentru AI sau acordul pentru căsuță și poate deconecta căsuța din aplicație. La deconectare, autorizarea este revocată la Google, cheia de acces este ștearsă, iar partajarea și acordurile AI încetează; documentele deja preluate rămân până la ștergere conform punctelor 9 și 10. Accesul poate fi revocat și din <a href="https://myaccount.google.com/permissions">contul Google</a>.</p>
 
               <h2>12. Drepturile dumneavoastră și modificări</h2>
               <p>Aveți drept de acces, rectificare, ștergere, restricționare, opoziție și portabilitate, în condițiile GDPR, și puteți depune o plângere la ANSPDCP (<a href="https://www.dataprotection.ro">www.dataprotection.ro</a>). Modificările politicii se publică pe această pagină.</p>
@@ -100,8 +103,8 @@ export default function ProVentarisPrivacyPage() {
                 <p>PRO TERM SRL, VAT RO11355602, trade register J1999000003027, Aleea Neptun nr. 4, bl. Y3, floor 7, ap. 31, 310388 Arad, Romania. Contact: <a href="mailto:office@pro-term.ro">office@pro-term.ro</a>, +40 749 025 610. ProVentaris is the company&apos;s internal business application. This policy covers data processed through the application; the pro-term.ro website and shop have <Link href="/politica-confidentialitate">their own policy</Link>.</p>
 
                 <h3>2. Gmail access</h3>
-                <p><strong>Status on 1 January 2027: the Gmail connection is not yet enabled.</strong> It will be enabled only after the application shows, before connecting, which data it takes, who sees it and how it is used, and asks for the mailbox holder&apos;s explicit consent.</p>
-                <p>Once enabled, the holder connects the mailbox through Google&apos;s consent screen. The only permission requested is <code>https://www.googleapis.com/auth/gmail.readonly</code>. The application never sends, deletes, modifies or labels messages. It imports only messages matching the filters chosen in the application (senders, labels, time period).</p>
+                <p>The Gmail connection is available only in a version of the application that, before connecting, shows which data it takes, who sees it and how it is used, and asks for explicit consent. The application records the consent, the mailbox holder (the person who completes Google authorisation), the date and the version of the disclosure. Without a valid consent no messages are imported. The holder may connect only their own mailbox or one the company has authorised them to connect.</p>
+                <p>The connection uses Google&apos;s consent screen. The only permission requested is <code>https://www.googleapis.com/auth/gmail.readonly</code>. The application never sends, deletes, modifies or labels messages. It imports only messages matching the filters chosen in the application (senders, labels, time period).</p>
 
                 <h3>3. Gmail data processed and stored</h3>
                 <ul>
@@ -118,15 +121,17 @@ export default function ProVentarisPrivacyPage() {
                 <p>Only the user-facing features: receiving requests and documents, linking them to clients and work orders, quotations and service. Legal bases: performance of contracts and pre-contractual steps, legal obligations and the company&apos;s legitimate interest in organising its work.</p>
 
                 <h3>5. Artificial intelligence</h3>
-                <p><strong>Data imported from Gmail is not sent to artificial intelligence services.</strong> Such a feature will be enabled only with disclosure and explicit consent given in the application, after this policy has been updated. Gmail data is not used to develop or train AI models.</p>
-                <p>Other features of the application (for example the quotation assistant) may send to OpenAI the text and documents a user enters, when the user uses the feature.</p>
+                <p><strong>Data from Gmail reaches an artificial intelligence service only with a separate consent of the mailbox holder, for the selected documents.</strong> Before consent, the application shows the destination (OpenAI, through the ProVentaris server), the purpose, the retention and the list of documents. The sender, the subject and the content of the approved documents are sent so that the application&apos;s AI features (quotation draft, assistant, document data extraction) can read them; a person reviews the result.</p>
+                <p>Protection is enforced on the server: a file received through Gmail stays protected when it is filed in a project or uploaded again, as long as the file content is identical. Refusal does not block import or manual processing. Consent can be withdrawn at any time: nothing more is sent from then on, and AI conversations started earlier are closed. Data already sent cannot be recalled from OpenAI; the retention in section 8 applies.</p>
+                <p>The Limited Use rules apply to data received from Google wherever it goes inside the application. Users are not allowed to move content from Gmail messages or documents into an AI feature without the holder&apos;s consent, including by manual copying or by altering the file; the application&apos;s automatic check identifies received files by their content.</p>
+                <p>Gmail data is not used to develop or train AI models. Other features of the application may send to OpenAI the text and documents a user enters, when the user uses the feature.</p>
 
                 <h3>6. Recipients</h3>
-                <p>Authorised company users according to their rights. Processors: Google Cloud / Firebase (hosting and authentication) and OpenAI (only for the features in section 5). We do not sell data or use it for advertising or creditworthiness assessment. Authorities receive data only where required by law.</p>
+                <p>Data imported from Gmail is visible by default only to the mailbox holder. Authorised colleagues see it only if the holder shares it (for chosen senders or message by message); application permissions do not replace that sharing. These protections stay with the document after it is linked to a project, an employee file or a work order: a file received through Gmail remains visible only to the holder and to the people the holder shares it with, and withdrawing the sharing also closes access to the filed copies. A work record (for example a service request) is created from a message only by the explicit confirmation of the holder or of a person the holder shared the message with, and then forms part of the company records. Processors: Google Cloud / Firebase (hosting and authentication) and OpenAI (only for the features in section 5). We do not sell data or use it for advertising or creditworthiness assessment. Authorities receive data only where required by law.</p>
 
                 <h3>7. Limited Use</h3>
                 <p><strong>ProVentaris&apos;s use and transfer to any other app of information received from Google APIs will adhere to the <a href={googlePolicy}>Google API Services User Data Policy</a>, including the Limited Use requirements.</strong></p>
-                <p>We use the data only for the features described here and do not transfer it for other purposes. Authorised company staff will see imported messages only on the basis of the mailbox holder&apos;s explicit consent given in the application; otherwise data is accessed only for security reasons or where the law requires it.</p>
+                <p>We use the data only for the features described here and do not transfer it for other purposes. People other than the holder see imported messages only on the basis of the holder&apos;s explicit consent given in the application; otherwise data is accessed only for security reasons or where the law requires it.</p>
 
                 <h3>8. International transfers</h3>
                 <ul>
@@ -140,6 +145,7 @@ export default function ProVentarisPrivacyPage() {
                 <ul>
                   <li>Pending connection authorisation: 10 minutes.</li>
                   <li>Gmail access token: until disconnection.</li>
+                  <li>Consent records (holder, date, version, sharing, withdrawals): as long as the imported data is kept and at most 3 years after disconnection; an administrator deletes them.</li>
                   <li>Temporary processing copy: deleted after successful processing; if processing fails repeatedly it stays until an administrator retries or deletes it.</li>
                   <li>Accounting supporting documents: 5 years, counted from 1 July of the year following the financial year in which they were drawn up.</li>
                   <li>Documents and data relating to contracts and work: as long as needed for performance, warranties and the defence of rights, usually up to 3 years after their end, unless the law requires longer.</li>
@@ -158,7 +164,7 @@ export default function ProVentarisPrivacyPage() {
                 <p>Data the law obliges us to keep cannot be deleted before that term ends. Deleted data may remain in backups until they expire; if a backup is restored, the deletion is applied again.</p>
 
                 <h3>11. Security and disconnection</h3>
-                <p>Data is encrypted in transit and at rest and access requires an account and permissions. The mailbox can be disconnected in the application: the authorisation is revoked at Google and the access token is deleted; documents already imported remain until deleted under sections 9 and 10. Access can also be revoked in your <a href="https://myaccount.google.com/permissions">Google Account</a>.</p>
+                <p>Data is encrypted in transit and at rest and access requires an account and permissions. The holder can stop sharing, withdraw the AI consent or the mailbox consent and disconnect the mailbox in the application. On disconnection the authorisation is revoked at Google, the access token is deleted and sharing and AI consents end; documents already imported remain until deleted under sections 9 and 10. Access can also be revoked in your <a href="https://myaccount.google.com/permissions">Google Account</a>.</p>
 
                 <h3>12. Your rights and changes</h3>
                 <p>You have the GDPR rights of access, rectification, erasure, restriction, objection and portability, and may complain to the Romanian data protection authority (ANSPDCP, <a href="https://www.dataprotection.ro">www.dataprotection.ro</a>). Changes to this policy are published on this page.</p>
