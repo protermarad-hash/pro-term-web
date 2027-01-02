@@ -7,6 +7,7 @@ import {
   ORDER_CONFIRMATION_MAX_AGE_SECONDS,
 } from '@/lib/order-confirmation';
 import { calculateShipping } from '@/lib/shipping';
+import { canDirectOrder, type Product } from '@/lib/products';
 import {
   sendOrderConfirmationToClient,
   sendOrderNotificationToAdmin,
@@ -61,6 +62,28 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error('[orders] guarantee verification failed:', err instanceof Error ? err.message : err);
     return NextResponse.json({ error: GUARANTEE_CHECK_ERROR_MESSAGE }, { status: 503 });
+  }
+
+  const quantities = new Map<string, number>();
+  for (const item of items as Array<{ id: string; quantity: unknown }>) {
+    if (typeof item.quantity !== 'number' || !Number.isSafeInteger(item.quantity) || item.quantity <= 0) {
+      return NextResponse.json({ error: 'Cantitate invalidă.' }, { status: 400 });
+    }
+    quantities.set(item.id, (quantities.get(item.id) ?? 0) + item.quantity);
+  }
+  const { data: stock, error: stockError } = await supabase.from('products')
+    .select('id, name, brand, category, price, stock_status, stock_qty, active')
+    .in('id', productIds).eq('active', true);
+  if (stockError || !stock) {
+    return NextResponse.json({ error: 'Nu am putut verifica stocul. Reîncearcă sau contactează-ne.' }, { status: 503 });
+  }
+  const byId = new Map(stock.map(row => [row.id, row]));
+  const unavailable = productIds.filter(id => {
+    const row = byId.get(id);
+    return !row || row.active !== true || !canDirectOrder({ name: row.name, brand: row.brand, category: row.category, price: Number(row.price), stockStatus: row.stock_status, stockQty: row.stock_qty } as Product, quantities.get(id));
+  });
+  if (unavailable.length) {
+    return NextResponse.json({ error: 'Unul sau mai multe articole ori cantități nu sunt în stocul propriu. Elimină-le din coș și solicită confirmarea disponibilității, fără plată, înainte de o nouă comandă.' }, { status: 409 });
   }
 
   const subtotal = Number(body.subtotal) || 0;

@@ -25,7 +25,7 @@ import { useFavorites } from '@/lib/favorites-context';
 import {
   BRAND_GRADIENT,
   CATEGORY_LABEL,
-  getProductAvailability,
+  getProductAvailability, canDirectOrder, availabilityRequestHref,
   type Product,
 } from '@/lib/products';
 import { VAT_RATE, vatAmount } from '@/lib/constants';
@@ -328,16 +328,16 @@ export default function ProductPageClient({ product, guarantee, related }: Props
                 {!hasPrice && <div className="mb-4" />}
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {hasPrice ? (
+                  {canDirectOrder(product) ? (
                     <button onClick={() => addToCart(product)} className="btn-primary justify-center py-4">
                       <ShoppingCart size={20} />
                       Adaugă în coș
                     </button>
                   ) : (
-                    <Link href="/#contact" className="btn-primary justify-center py-4">
+                    <a href={availabilityRequestHref(product)} className="btn-primary justify-center py-4">
                       <Zap size={20} />
-                      Cere ofertă
-                    </Link>
+                      {hasPrice ? "Solicită confirmarea disponibilității" : "Cere ofertă"}
+                    </a>
                   )}
                   <button
                     type="button"

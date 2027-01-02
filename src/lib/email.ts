@@ -6,7 +6,6 @@ import {
   YOUR_EUROPE_LEGAL_GUARANTEE_URL,
 } from './consumer-guarantee';
 
-const IBAN = 'RO15BTRLRONCRT0CK3829101';
 const ADMIN_EMAIL = 'proterm.arad@gmail.com';
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'comenzi@pro-term.ro';
 
@@ -56,25 +55,6 @@ function itemsTable(items: OrderEmailData['items']) {
     .join('');
 }
 
-function paymentInfo(d: OrderEmailData) {
-  if (d.paymentMethod === 'transfer') {
-    return `
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:16px;margin:16px 0;">
-        <p style="font-weight:700;color:#1d4ed8;margin:0 0 8px;">Transfer bancar</p>
-        <p style="margin:4px 0;font-size:14px;">IBAN: <strong>${IBAN}</strong></p>
-        <p style="margin:4px 0;font-size:14px;">Beneficiar: PRO TERM SRL</p>
-        <p style="margin:4px 0;font-size:14px;">Referință: <strong>Comanda #${d.orderRef}</strong></p>
-        <p style="margin:4px 0;font-size:14px;">Suma: <strong>${fmt(d.total)}</strong></p>
-        <p style="margin:12px 0 0;font-size:12px;color:#6b7280;">Comanda se confirmă după recepționarea plății.</p>
-      </div>`;
-  }
-  return `
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:16px;margin:16px 0;">
-      <p style="font-weight:700;color:#15803d;margin:0 0 4px;">Plată la livrare (ramburs)</p>
-      <p style="margin:0;font-size:14px;color:#374151;">Vei achita <strong>${fmt(d.total)}</strong> curierului la livrare.</p>
-    </div>`;
-}
-
 const SITE_URL = 'https://pro-term.ro';
 
 /**
@@ -105,8 +85,8 @@ function buildClientHtml(d: OrderEmailData) {
     <p style="color:#93c5fd;margin:4px 0 0;font-size:14px;">Sisteme de climatizare și termoficare</p>
   </td></tr>
   <tr><td style="padding:32px 40px;">
-    <h2 style="color:#1f2937;font-size:20px;margin:0 0 8px;">Comanda #${d.orderRef} confirmată!</h2>
-    <p style="color:#6b7280;margin:0 0 24px;">Mulțumim, <strong>${d.firstName}</strong>! Comanda ta a fost înregistrată cu succes.</p>
+    <h2 style="color:#1f2937;font-size:20px;margin:0 0 8px;">Solicitarea #${d.orderRef} a fost primită!</h2>
+    <p style="color:#6b7280;margin:0 0 24px;">Mulțumim, <strong>${d.firstName}</strong>! Solicitarea ta a fost înregistrată. Nu reprezintă confirmarea finală a comenzii.</p>
 
     <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #f0f0f0;border-radius:8px;overflow:hidden;margin-bottom:24px;">
       <thead>
@@ -123,10 +103,10 @@ function buildClientHtml(d: OrderEmailData) {
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
       <tr><td style="padding:4px 0;font-size:14px;color:#6b7280;">Subtotal produse</td><td style="padding:4px 0;font-size:14px;text-align:right;">${fmt(d.subtotal)}</td></tr>
       <tr><td style="padding:4px 0;font-size:14px;color:#6b7280;">Transport</td><td style="padding:4px 0;font-size:14px;text-align:right;">${d.shippingCost === 0 ? '<span style="color:#16a34a;font-weight:600;">GRATUIT</span>' : fmt(d.shippingCost)}</td></tr>
-      <tr><td style="padding:8px 0 4px;font-size:16px;font-weight:700;border-top:2px solid #f0f0f0;">Total de plată</td><td style="padding:8px 0 4px;font-size:16px;font-weight:700;text-align:right;border-top:2px solid #f0f0f0;">${fmt(d.total)}</td></tr>
+      <tr><td style="padding:8px 0 4px;font-size:16px;font-weight:700;border-top:2px solid #f0f0f0;">Total solicitat</td><td style="padding:8px 0 4px;font-size:16px;font-weight:700;text-align:right;border-top:2px solid #f0f0f0;">${fmt(d.total)}</td></tr>
     </table>
 
-    ${paymentInfo(d)}
+    <p style="color:#374151;font-size:14px;">Nu efectua plata înainte de confirmarea expresă a disponibilității, a comenzii și a metodei de plată.</p>
 
     <div style="background:#f9fafb;border-radius:8px;padding:16px;margin:24px 0;">
       <p style="font-weight:700;color:#374151;margin:0 0 8px;font-size:14px;">Adresa de livrare</p>
@@ -209,7 +189,7 @@ export async function sendOrderConfirmationToClient(d: OrderEmailData) {
   await resend.emails.send({
     from: FROM_EMAIL,
     to: d.email,
-    subject: `Comanda #${d.orderRef} confirmată — PRO TERM`,
+    subject: `Solicitarea #${d.orderRef} primită — PRO TERM`,
     html: buildClientHtml(d),
   });
 }

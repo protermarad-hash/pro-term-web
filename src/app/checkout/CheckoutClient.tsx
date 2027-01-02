@@ -16,7 +16,7 @@ import {
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useCart } from '@/lib/cart-context';
-import { buildPurchaseParams, trackEvent } from '@/lib/analytics';
+import { trackEvent } from '@/lib/analytics';
 import { useAuth } from '@/lib/auth-context';
 import { BRAND_GRADIENT } from '@/lib/products';
 import { calculateShipping, getShippingMessage, SHIPPING_FREE_THRESHOLD } from '@/lib/shipping';
@@ -149,7 +149,7 @@ export default function CheckoutClient() {
         return;
       }
 
-      trackEvent('purchase', buildPurchaseParams(String(data.orderId), orderItems, grandTotal, shipping));
+      trackEvent('order_request', { item_count: orderItems.reduce((sum, item) => sum + item.quantity, 0) });
 
       clearCart();
       router.push(`/comanda-confirmata/${data.orderId}`);
@@ -296,7 +296,7 @@ export default function CheckoutClient() {
                         <Banknote size={18} className="text-primary" />
                         <span className="font-semibold text-dark">Transfer bancar</span>
                       </div>
-                      <p className="mt-1 text-sm text-dark-300">IBAN-ul și referința vor fi afișate după plasarea comenzii.</p>
+                      <p className="mt-1 text-sm text-dark-300">Instrucțiunile de plată se comunică după confirmarea comenzii. Nu efectua plata înainte de confirmare.</p>
                     </div>
                   </label>
 

@@ -2,7 +2,7 @@
 
 import { ShoppingCart, Settings, CheckCircle2, Zap } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
-import type { Product } from '@/lib/products';
+import { type Product, canDirectOrder, availabilityRequestHref, SUPPLIER_CONFIRMATION } from '@/lib/products';
 
 interface PackageSpecs {
   camere?: number;
@@ -110,14 +110,15 @@ export default function MultisplitPackageCard({ product, onPersonalize }: Props)
             </p>
           </div>
 
+          {!canDirectOrder(product) && <p className="mb-3 text-xs text-dark-300">{SUPPLIER_CONFIRMATION}</p>}
           <div className="grid gap-2 sm:grid-cols-2">
-            <button
+            {canDirectOrder(product) ? <button
               onClick={() => addToCart(product)}
               className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white transition-all hover:bg-primary/90"
             >
               <ShoppingCart size={16} />
               Adaugă în coș
-            </button>
+            </button> : <a href={availabilityRequestHref(product)} className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white">Solicită confirmarea disponibilității</a>}
             {onPersonalize && (
               <button
                 onClick={() => onPersonalize(product)}

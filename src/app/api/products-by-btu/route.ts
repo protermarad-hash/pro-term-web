@@ -13,7 +13,7 @@ export async function GET(request: Request) {
 
   const { data } = await supabase
     .from('products')
-    .select('id, slug, name, brand, category, btu, capacity_label, price, image_url, energy_class, stock_status')
+    .select('id, slug, name, brand, category, btu, capacity_label, price, image_url, energy_class, stock_status, stock_qty')
     .eq('btu', btu)
     .eq('active', true)
     .order('price', { ascending: true })
@@ -32,6 +32,7 @@ export async function GET(request: Request) {
       imageUrl: p.image_url,
       energyClass: p.energy_class,
       stockStatus: normalizeStockStatus(p.stock_status),
+      stockQty: p.stock_qty ?? undefined,
     }))
     .filter((p) => p.stockStatus !== 'out_of_stock')
     .slice(0, 4);

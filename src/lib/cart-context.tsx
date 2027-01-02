@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useReducer, useEffect } from 'react';
-import type { Product } from './products';
+import { type Product, canDirectOrder } from './products';
 import { isMontajSlug } from './montaj';
 
 export interface CartItem {
@@ -29,6 +29,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
     case 'ADD': {
       const existing = state.items.find((i) => i.product.id === action.product.id);
+      if (!canDirectOrder(action.product, (existing?.quantity ?? 0) + 1)) return state;
       const items = existing
         ? state.items.map((i) =>
             i.product.id === action.product.id
@@ -55,6 +56,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
     case 'REMOVE':
       return { ...state, items: state.items.filter((i) => i.product.id !== action.id) };
     case 'SET_QTY':
+      if (action.quantity > 0 && !state.items.some(i => i.product.id === action.id && canDirectOrder(i.product, action.quantity))) return state;
       return {
         ...state,
         items:

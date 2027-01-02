@@ -19,7 +19,7 @@ import {
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useCart } from '@/lib/cart-context';
-import type { Product } from '@/lib/products';
+import { type Product, canDirectOrder, availabilityRequestHref } from '@/lib/products';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -336,13 +336,13 @@ function ResultCard({ result, products, loadingProducts, onReset }: ResultCardPr
                 <p className="mt-2 text-lg font-bold text-dark">{product.price.toLocaleString('ro-RO')} RON</p>
                 <p className="text-[11px] text-dark-300">TVA 21% inclus</p>
                 <div className="mt-auto flex gap-2 pt-3">
-                  <button
+                  {canDirectOrder(product) ? <button
                     onClick={() => addToCart(product)}
                     className="btn-primary flex-1 justify-center py-2 text-sm"
                   >
                     <ShoppingCart size={14} />
                     Adaugă în coș
-                  </button>
+                  </button> : <a href={availabilityRequestHref(product)} className="btn-primary flex-1 justify-center py-2 text-sm">Solicită confirmarea disponibilității</a>}
                   <Link href={`/produse/${product.slug}`} className="btn-outline py-2 px-3 text-sm">
                     <ChevronRight size={14} />
                   </Link>

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { MessageCircle, ShoppingCart, ChevronRight, ChevronLeft, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
-import type { Product } from '@/lib/products';
+import { type Product, canDirectOrder, SUPPLIER_CONFIRMATION } from '@/lib/products';
 
 // ─── BTU helpers ────────────────────────────────────────────────────────────
 
@@ -116,7 +116,13 @@ export default function MultisplitConfigurator({ preloadedRooms, preloadedNumRoo
       return s + (ui?.price ?? 0);
     }, 0) + (selectedUE?.price ?? 0);
 
+  const selectedProducts = [...rooms.map(r => findUI(r.btu, r.type)), selectedUE];
+  const counts = new Map<string, number>();
+  for (const p of selectedProducts) if (p) counts.set(p.id, (counts.get(p.id) ?? 0) + 1);
+  const canOrderAll = selectedProducts.every(p => p && canDirectOrder(p, counts.get(p.id)));
+
   function handleAddAll() {
+    if (!canOrderAll) return;
     rooms.forEach((r) => {
       const ui = findUI(r.btu, r.type);
       if (ui) addToCart(ui);
@@ -132,7 +138,7 @@ export default function MultisplitConfigurator({ preloadedRooms, preloadedNumRoo
       return `Camera ${i + 1}: ${ui?.name ?? `${btuLabel(r.btu)} perete`} (${r.sqm} m²)`;
     });
     if (selectedUE) lines.push(`UE: ${selectedUE.name}`);
-    lines.push(`Total: ${totalPrice.toLocaleString('ro-RO')} RON`);
+    lines.push(`Subtotal orientativ: ${totalPrice.toLocaleString('ro-RO')} RON; necesită verificarea furnizorului și compatibilității.`);
     return encodeURIComponent(
       `Bună ziua! Doresc o ofertă pentru sistem multisplit:\n${lines.join('\n')}`
     );
@@ -330,13 +336,14 @@ export default function MultisplitConfigurator({ preloadedRooms, preloadedNumRoo
 
       {/* Total */}
       <div className="mb-5 rounded-xl bg-primary/5 p-4 text-center">
-        <p className="text-xs text-dark-300">Total configurație (TVA inclus)</p>
+        <p className="text-xs text-dark-300">Total orientativ configurație (TVA inclus)</p>
         <p className="font-heading text-3xl font-bold text-dark">{totalPrice.toLocaleString('ro-RO')} RON</p>
       </div>
 
       {/* Actions */}
+      {!canOrderAll && <p className="mb-4 text-sm text-dark-300">{SUPPLIER_CONFIRMATION} Configurația se verifică integral înainte de comandă.</p>}
       <div className="grid gap-3 sm:grid-cols-2">
-        <button
+        {canOrderAll && <button
           onClick={handleAddAll}
           className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-bold text-white transition-all hover:bg-primary/90"
         >
@@ -345,7 +352,8 @@ export default function MultisplitConfigurator({ preloadedRooms, preloadedNumRoo
           ) : (
             <><ShoppingCart size={18} /> Adaugă tot în coș</>
           )}
-        </button>
+        </button>}
+        {!canOrderAll && <a href={`/?produs=${buildWhatsAppText()}#contact`} className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-bold text-white">Solicită confirmarea disponibilității</a>}
         <a
           href={`https://wa.me/40749025610?text=${buildWhatsAppText()}`}
           target="_blank"
