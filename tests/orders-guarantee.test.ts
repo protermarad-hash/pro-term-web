@@ -13,6 +13,8 @@ type ProductRow = Record<string, unknown>;
 type Scenario = {
   productsError: { code?: string; message?: string } | null;
   productsRows: ProductRow[];
+  stockRows?: ProductRow[];
+  stockError?: { code?: string; message?: string };
 };
 
 let scenario: Scenario = { productsError: null, productsRows: [] };
@@ -37,10 +39,12 @@ function makeBuilder(result: { data: unknown; error: unknown }) {
 const fakeSupabase = {
   from(table: string) {
     if (table === 'products') {
-      return makeBuilder({
-        data: scenario.productsError ? null : scenario.productsRows,
-        error: scenario.productsError,
-      });
+      return { select(columns: string) {
+        if (columns.includes('stock_qty')) {
+          return makeBuilder({ data: scenario.stockError ? null : scenario.stockRows ?? [ELIGIBLE_PRODUCT_ID, PLAIN_PRODUCT_ID].map(id => ({ id, name: 'AC', brand: 'Gree', category: 'aer-conditionat', price: 1000, stock_status: 'in_stock', stock_qty: 3, active: true })), error: scenario.stockError ?? null });
+        }
+        return makeBuilder({ data: scenario.productsError ? null : scenario.productsRows, error: scenario.productsError });
+      } };
     }
     if (table === 'orders') {
       return makeBuilder({ data: { id: 'test-order-id', created_at: new Date().toISOString() }, error: null });
@@ -206,4 +210,29 @@ describe('/api/orders — GARAN server-side fail-closed gate', () => {
     assert.equal(res.status, 200);
     assert.equal(ordersInsertCalled, true);
   });
+});
+
+
+describe('/api/orders — physical stock gate', () => {
+  const stocked = { id: PLAIN_PRODUCT_ID, name: 'AC', brand: 'Gree', category: 'aer-conditionat', price: 1000, stock_status: 'low_stock', stock_qty: 3, active: true };
+  const supplierOnly = { ...stocked, id: ELIGIBLE_PRODUCT_ID, stock_status: 'la_comanda', stock_qty: 0 };
+  async function check(rows: ProductRow[], items: Array<{id: string; quantity: number}>, expected: number, stockError?: {message: string}) {
+    ordersInsertCalled = false;
+    scenario = { productsError: null, productsRows: [], stockRows: rows, stockError };
+    const result = await POST(makeRequest({ ...BASE_FIELDS, items, subtotal: 1000 }));
+    assert.equal(result.status, expected);
+    assert.equal(ordersInsertCalled, expected === 200);
+  }
+  test('physical stock and exact maximum quantity pass', () => check([stocked], [{id: PLAIN_PRODUCT_ID, quantity: 3}], 200));
+  test('supplier-only does not create an order or send payment instructions', () => check([supplierOnly], [{id: ELIGIBLE_PRODUCT_ID, quantity: 1}], 409));
+  test('mixed stale cart fails atomically', () => check([stocked, supplierOnly], [{id: PLAIN_PRODUCT_ID, quantity: 1}, {id: ELIGIBLE_PRODUCT_ID, quantity: 1}], 409));
+  test('duplicate lines cannot bypass quantity limit', () => check([stocked], [{id: PLAIN_PRODUCT_ID, quantity: 2}, {id: PLAIN_PRODUCT_ID, quantity: 2}], 409));
+  test('unknown, inactive and no-quantity all fail closed', async () => {
+    await check([], [{id: PLAIN_PRODUCT_ID, quantity: 1}], 409);
+    await check([{...stocked, active: false}], [{id: PLAIN_PRODUCT_ID, quantity: 1}], 409);
+    await check([{...stocked, stock_qty: null}], [{id: PLAIN_PRODUCT_ID, quantity: 1}], 409);
+  });
+  test('failed stock lookup blocks', () => check([], [{id: PLAIN_PRODUCT_ID, quantity: 1}], 503, {message: 'network'}));
+  test('service does not require stock quantity', () => check([{...stocked, name: 'Montaj', brand: 'PRO TERM', category: 'service-montaj', stock_status: 'service', stock_qty: 0}], [{id: PLAIN_PRODUCT_ID, quantity: 1}], 200));
+  test('fractional or zero quantities rejected', async () => { await check([stocked], [{id: PLAIN_PRODUCT_ID, quantity: 0}], 400); await check([stocked], [{id: PLAIN_PRODUCT_ID, quantity: 1.5}], 400); });
 });

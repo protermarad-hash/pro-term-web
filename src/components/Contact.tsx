@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { trackEvent } from '@/lib/analytics';
 import { Phone, Mail, MapPin, Send, Clock, UserRound, Loader2, AlertTriangle } from 'lucide-react';
 
@@ -54,6 +54,10 @@ export default function Contact() {
   const [form, setForm] = useState(emptyForm);
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<Status>('idle');
+  useEffect(() => {
+    const product = new URLSearchParams(window.location.search).get('produs');
+    if (product) setForm(prev => prev.message ? prev : { ...prev, service: prev.service || "Confirmare disponibilitate produs", message: `Doresc confirmarea disponibilității și termenului pentru: ${product.slice(0, 1000)}.` });
+  }, []);
   const [errorMessage, setErrorMessage] = useState('');
 
   const isSubmitting = status === 'submitting';
@@ -239,6 +243,7 @@ export default function Contact() {
                   >
                     <option value="">Selectează opțiunea...</option>
                     <option>Vreau să comand un produs</option>
+                    <option>Confirmare disponibilitate produs</option>
                     <option>Produs + montaj</option>
                     <option>Recomandare aparat aer condiționat</option>
                     <option>Service / mentenanță</option>

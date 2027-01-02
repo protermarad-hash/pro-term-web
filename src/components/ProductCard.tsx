@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ShoppingCart, Star, Heart } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { useFavorites } from '@/lib/favorites-context';
-import { type Product, BRAND_GRADIENT, CATEGORY_LABEL, getProductAvailability } from '@/lib/products';
+import { type Product, BRAND_GRADIENT, CATEGORY_LABEL, getProductAvailability, canDirectOrder, availabilityRequestHref } from '@/lib/products';
 
 function getDiscountPercent(product: Product) {
   if (!product.originalPrice || product.originalPrice <= product.price || product.price <= 0) return null;
@@ -154,7 +154,7 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
           {!hasPrice && <div className="mb-3" />}
 
-          {hasPrice ? (
+          {canDirectOrder(product) ? (
             <button
               onClick={() => addToCart(product)}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-white transition-colors hover:bg-primary-600 active:scale-95"
@@ -163,12 +163,12 @@ export default function ProductCard({ product }: { product: Product }) {
               Adaugă în coș
             </button>
           ) : (
-            <Link
-              href="/#contact"
+            <a
+              href={availabilityRequestHref(product)}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-white transition-colors hover:bg-primary-600"
             >
-              Cere ofertă
-            </Link>
+              {hasPrice ? "Solicită confirmarea disponibilității" : "Cere ofertă"}
+            </a>
           )}
         </div>
       </div>

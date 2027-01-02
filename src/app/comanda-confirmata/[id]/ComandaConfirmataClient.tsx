@@ -105,6 +105,7 @@ export default function ComandaConfirmataClient() {
 
   const ref = orderRef(order.id);
   const isTransfer = order.payment_method === 'transfer';
+  const accepted = ['confirmat', 'in-livrare', 'livrat'].includes(order.status);
 
   return (
     <>
@@ -114,14 +115,14 @@ export default function ComandaConfirmataClient() {
           {/* Success banner */}
           <div className="mb-8 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 p-8 text-center text-white shadow-lg">
             <CheckCircle2 size={56} className="mx-auto mb-4" />
-            <h1 className="mb-2 font-heading text-3xl font-bold">Comanda a fost plasată!</h1>
+            <h1 className="mb-2 font-heading text-3xl font-bold">{accepted ? "Comanda a fost confirmată" : "Solicitarea a fost înregistrată"}</h1>
             <p className="text-lg text-green-100">Mulțumim, {order.first_name}! Comanda #{ref} a fost înregistrată.</p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
             {/* Payment instructions */}
             <div className="card md:col-span-2">
-              {isTransfer ? (
+              {!accepted ? <div className="rounded-xl bg-amber-50 p-5 text-sm text-dark">Nu efectua plata acum. Disponibilitatea, livrarea și metoda de plată vor fi confirmate individual de PRO TERM.</div> : isTransfer ? (
                 <>
                   <div className="mb-4 flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100">
@@ -220,21 +221,21 @@ export default function ComandaConfirmataClient() {
                   <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">1</div>
                   <div>
                     <p className="font-semibold text-dark text-sm">Confirmare comandă</p>
-                    <p className="text-xs text-dark-300 mt-0.5">Primești email de confirmare în câteva minute.</p>
+                    <p className="text-xs text-dark-300 mt-0.5">Solicitarea este primită; confirmarea finală se transmite separat.</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">2</div>
                   <div>
                     <p className="font-semibold text-dark text-sm">Procesare & expediere</p>
-                    <p className="text-xs text-dark-300 mt-0.5">{isTransfer ? 'Expedierea se face după confirmarea plății.' : 'Te contactăm pentru a confirma disponibilitatea.'}</p>
+                    <p className="text-xs text-dark-300 mt-0.5">Te contactăm pentru a confirma disponibilitatea și metoda de plată.</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">3</div>
                   <div>
                     <p className="font-semibold text-dark text-sm">Livrare la domiciliu</p>
-                    <p className="text-xs text-dark-300 mt-0.5">Curier Fan Courier sau DPD, timp estimat 2-5 zile lucrătoare.</p>
+                    <p className="text-xs text-dark-300 mt-0.5">Termenul și modalitatea de livrare se comunică după confirmare.</p>
                   </div>
                 </div>
               </div>

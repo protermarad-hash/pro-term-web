@@ -35,4 +35,5 @@ export const testProduct: Product = {
   features: [],
   specs: [],
   stockStatus: 'in_stock',
+  stockQty: 3,
 };

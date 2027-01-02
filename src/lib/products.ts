@@ -117,56 +117,34 @@ export interface ProductAvailability {
   isService: boolean;
 }
 
+export const SUPPLIER_CONFIRMATION = 'Fără stoc propriu. Disponibilitatea și termenul se confirmă după verificarea la furnizor.';
+
+// A supplier listing is not physical inventory. Missing or zero stock must fail closed.
+export function canDirectOrder(product: Pick<Product, 'brand' | 'name' | 'category' | 'stockStatus' | 'stockQty' | 'price'>, quantity = 1): boolean {
+  if (!Number.isSafeInteger(quantity) || quantity <= 0 || !Number.isFinite(product.price) || product.price <= 0) return false;
+  if (isServiceProduct(product)) return true;
+  const status = normalizeStockStatus(product.stockStatus);
+  return (status === 'in_stock' || status === 'low_stock') && Number.isSafeInteger(product.stockQty) && (product.stockQty ?? 0) >= quantity;
+}
+
+export function availabilityRequestHref(product: Pick<Product, 'name' | 'slug'>): string {
+  return `/?produs=${encodeURIComponent(product.name + ' (' + product.slug + ')')}#contact`;
+}
+
 export function getProductAvailability(product: Pick<Product, 'brand' | 'name' | 'category' | 'stockStatus' | 'stockQty'> & { id?: string }): ProductAvailability {
   if (isServiceProduct(product)) {
-    return {
-      title: 'Serviciu disponibil cu programare',
-      normalizedStatus: 'in_stock',
-      isService: true,
-    };
+    return { title: 'Serviciu disponibil cu programare', normalizedStatus: 'in_stock', isService: true };
   }
-
-  const normalizedStatus = normalizeStockStatus(product.stockStatus);
-
-  const blackEdition = ['2042afd2-f745-4fd2-82f1-d7c61aab05d3', 'c5aaf80d-9c51-4044-befd-9f04867abd00'].includes(product.id ?? '');
-  if (blackEdition && (normalizedStatus === 'in_stock' || normalizedStatus === 'low_stock')) {
-    return { title: 'Stoc limitat', normalizedStatus, isService: false };
+  const status = normalizeStockStatus(product.stockStatus);
+  if ((status === 'in_stock' || status === 'low_stock') && Number.isSafeInteger(product.stockQty) && (product.stockQty ?? 0) > 0) {
+    return { title: status === 'low_stock' ? 'Stoc limitat' : 'Disponibilitate: În stoc', normalizedStatus: status, isService: false };
   }
-  if (product.id === 'a28542f1-c743-451f-be21-aed8a59c6e97' && normalizedStatus === 'la_comanda') {
-    return { title: 'Disponibilitate: La comandă', detail: 'Termenul de livrare se comunică după confirmarea disponibilității.', normalizedStatus, isService: false };
-  }
-
-  switch (normalizedStatus) {
-    case 'in_stock':
-      return {
-        title: 'Disponibilitate: În stoc',
-        detail: product.stockQty && product.stockQty > 0 ? `În stoc: ${product.stockQty} buc.` : undefined,
-        normalizedStatus,
-        isService: false,
-      };
-    case 'low_stock':
-      return {
-        title: 'Disponibilitate: În stoc',
-        detail: product.stockQty && product.stockQty > 0 ? `În stoc: ${product.stockQty} buc.` : 'Stoc limitat.',
-        normalizedStatus,
-        isService: false,
-      };
-    case 'out_of_stock':
-      return {
-        title: 'Disponibilitate: Stoc epuizat',
-        detail: 'Contactează-ne pentru termen estimat sau alternativă disponibilă.',
-        normalizedStatus,
-        isService: false,
-      };
-    case 'la_comanda':
-    default:
-      return {
-        title: 'Disponibilitate: La comandă',
-        detail: 'Livrare în 3–5 zile lucrătoare. Disponibilitatea se confirmă telefonic sau pe email.',
-        normalizedStatus,
-        isService: false,
-      };
-  }
+  return {
+    title: 'Disponibilitate: La comandă',
+    detail: SUPPLIER_CONFIRMATION,
+    normalizedStatus: status === 'out_of_stock' ? 'out_of_stock' : 'la_comanda',
+    isService: false,
+  };
 }
 
 export const products: Product[] = [];
